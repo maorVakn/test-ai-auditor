@@ -8,8 +8,8 @@
     "UNRATED": 0
   },
   "tool_timings_seconds": {
-    "bandit": 0.24,
-    "detect-secrets": 0.56
+    "bandit": 0.19,
+    "detect-secrets": 0.96
   },
   "files_scanned": 4,
   "files_skipped_from_cache": 0,

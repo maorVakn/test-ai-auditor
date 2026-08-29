@@ -11,60 +11,126 @@
       --text: #0f172a;
       --muted: #64748b;
       --line: #e2e8f0;
-      
+
       --high: #ef4444;
       --high-bg: #fef2f2;
       --med: #f59e0b;
-      --med-bg: #fffbe6;
+      --med-bg: #fffbeb;
       --low: #3b82f6;
       --low-bg: #eff6ff;
       --unrated: #6b7280;
       --unrated-bg: #f3f4f6;
-      --ok: #10b981;
-      
-      --radius: 10px;
-      --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
-      --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+
+      --code-bg: #0f172a;
+      --code-text: #f8fafc;
+      --input-bg: #ffffff;
+      --btn-bg: #0f172a;
+      --btn-text: #ffffff;
+      --btn-hover: #1e293b;
+
+      --radius: 12px;
+      --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.08), 0 1px 2px -1px rgb(0 0 0 / 0.06);
+      --shadow-md: 0 8px 16px -4px rgb(0 0 0 / 0.1), 0 4px 8px -4px rgb(0 0 0 / 0.06);
     }
-    
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --panel: #131c2e;
+      --text: #e8edf5;
+      --muted: #93a3b8;
+      --line: #253048;
+
+      --high: #f87171;
+      --high-bg: #2a1414;
+      --med: #fbbf24;
+      --med-bg: #2a2210;
+      --low: #60a5fa;
+      --low-bg: #12213b;
+      --unrated: #94a3b8;
+      --unrated-bg: #1c2436;
+
+      --code-bg: #050914;
+      --code-text: #e8edf5;
+      --input-bg: #0f1729;
+      --btn-bg: #3b82f6;
+      --btn-text: #0b1120;
+      --btn-hover: #60a5fa;
+
+      --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.4), 0 1px 2px -1px rgb(0 0 0 / 0.3);
+      --shadow-md: 0 8px 20px -4px rgb(0 0 0 / 0.55), 0 4px 10px -4px rgb(0 0 0 / 0.4);
+    }
+
     * { box-sizing: border-box; }
+    html { color-scheme: light; }
+    html[data-theme="dark"] { color-scheme: dark; }
+
     body {
       margin: 0;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
+      line-height: 1.55;
       -webkit-font-smoothing: antialiased;
+      transition: background-color 0.15s ease, color 0.15s ease;
     }
-    
+
     header {
       background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
       color: #fff;
-      padding: 32px 24px;
+      padding: 28px 24px;
       border-bottom: 1px solid #334155;
     }
-    .header-content { max-width: 1100px; margin: 0 auto; }
-    h1 { margin: 0 0 6px; font-size: 26px; font-weight: 700; letter-spacing: -0.02em; }
-    .meta { color: #94a3b8; margin: 0; font-size: 14px; }
-    
+    .header-content {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    h1 { margin: 0 0 6px; font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
+    .meta { color: #94a3b8; margin: 0; font-size: 13px; }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 38px;
+      padding: 0 14px;
+      border-radius: 9999px;
+      border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.06);
+      color: #e2e8f0;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+      transition: background-color 0.15s ease;
+      flex-shrink: 0;
+    }
+    .theme-toggle:hover { background: rgba(255,255,255,0.14); }
+
     main { max-width: 1100px; margin: 0 auto; padding: 24px 20px 48px; }
-    
+
     .summary {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 14px;
       margin-bottom: 20px;
     }
     .metric {
       background: var(--panel);
       border: 1px solid var(--line);
       border-radius: var(--radius);
-      padding: 16px 20px;
+      padding: 16px 18px;
       box-shadow: var(--shadow);
     }
-    .metric span { display: block; color: var(--muted); font-size: 13px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px; }
-    .metric strong { font-size: 28px; font-weight: 700; color: var(--text); }
-    
+    .metric span { display: block; color: var(--muted); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px; }
+    .metric strong { font-size: 26px; font-weight: 700; color: var(--text); }
+    .metric.m-high strong { color: var(--high); }
+    .metric.m-med strong { color: var(--med); }
+    .metric.m-low strong { color: var(--low); }
+
     .notice {
       background: var(--panel);
       border: 1px solid var(--line);
@@ -77,7 +143,7 @@
       box-shadow: var(--shadow);
     }
     .notice strong { color: var(--text); font-weight: 600; }
-    
+
     .toolbar {
       display: flex;
       gap: 12px;
@@ -86,15 +152,18 @@
       background: var(--panel);
       border: 1px solid var(--line);
       border-radius: var(--radius);
-      padding: 14px 18px;
-      margin-bottom: 24px;
+      padding: 14px 16px;
+      margin-bottom: 8px;
       box-shadow: var(--shadow);
+      position: sticky;
+      top: 12px;
+      z-index: 10;
     }
     input, select, button {
       height: 40px;
       border: 1px solid var(--line);
-      border-radius: 6px;
-      background: #fff;
+      border-radius: 8px;
+      background: var(--input-bg);
       padding: 0 14px;
       font: inherit;
       font-size: 14px;
@@ -105,35 +174,38 @@
     input:focus, select:focus { border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15); }
     input { flex: 1; min-width: 200px; }
     select { cursor: pointer; }
-    button {
+    .toolbar button {
       cursor: pointer;
-      background: #0f172a;
-      color: #fff;
-      border-color: #0f172a;
-      font-weight: 500;
-      transition: background-color 0.15s ease;
+      background: var(--btn-bg);
+      color: var(--btn-text);
+      border-color: var(--btn-bg);
+      font-weight: 600;
+      transition: background-color 0.15s ease, opacity 0.15s ease;
+      white-space: nowrap;
     }
-    button:hover { background: #1e293b; }
-    
+    .toolbar button:hover { background: var(--btn-hover); }
+
+    .result-count { color: var(--muted); font-size: 13px; margin: 10px 2px 18px; }
+
     .finding {
       background: var(--panel);
       border: 1px solid var(--line);
       border-radius: var(--radius);
       padding: 20px 24px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       box-shadow: var(--shadow);
       transition: transform 0.1s ease, box-shadow 0.1s ease;
     }
     .finding:hover { box-shadow: var(--shadow-md); }
-    
+
     .finding.sev-HIGH { border-left: 5px solid var(--high); }
     .finding.sev-MEDIUM { border-left: 5px solid var(--med); }
     .finding.sev-LOW { border-left: 5px solid var(--low); }
     .finding.sev-UNRATED { border-left: 5px solid var(--unrated); }
-    
-    .finding-head { display: flex; gap: 16px; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
-    .finding-head h2 { margin: 0 0 6px; font-size: 18px; font-weight: 600; line-height: 1.3; }
-    
+
+    .finding-head { display: flex; gap: 16px; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
+    .finding-head h2 { margin: 0 0 6px; font-size: 17px; font-weight: 650; line-height: 1.35; }
+
     .badge {
       display: inline-flex;
       align-items: center;
@@ -142,57 +214,59 @@
       font-size: 12px;
       font-weight: 700;
       letter-spacing: 0.03em;
+      flex-shrink: 0;
     }
-    .HIGH { color: var(--high); background: var(--high-bg); border: 1px solid rgba(239,68,68,0.2); }
-    .MEDIUM { color: #d97706; background: var(--med-bg); border: 1px solid rgba(245,158,11,0.2); }
-    .LOW { color: var(--low); background: var(--low-bg); border: 1px solid rgba(59,130,246,0.2); }
+    .HIGH { color: var(--high); background: var(--high-bg); border: 1px solid color-mix(in srgb, var(--high) 30%, transparent); }
+    .MEDIUM { color: var(--med); background: var(--med-bg); border: 1px solid color-mix(in srgb, var(--med) 30%, transparent); }
+    .LOW { color: var(--low); background: var(--low-bg); border: 1px solid color-mix(in srgb, var(--low) 30%, transparent); }
     .UNRATED { color: var(--unrated); background: var(--unrated-bg); }
-    
+
     .tool {
       display: inline-flex;
       align-items: center;
-      padding: 2px 8px;
-      border-radius: 4px;
-      background: #f1f5f9;
-      color: #475569;
+      padding: 2px 9px;
+      border-radius: 6px;
+      background: var(--unrated-bg);
+      color: var(--muted);
       font-size: 12px;
       font-weight: 500;
-      border: 1px solid #e2e8f0;
+      border: 1px solid var(--line);
     }
     .row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
     .loc { color: var(--muted); font-size: 13px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
-    
-    .finding p { margin: 8px 0; font-size: 14px; color: #334155; }
-    .finding p strong { color: var(--text); }
-    
+
+    .finding p { margin: 8px 0; font-size: 14px; color: var(--text); opacity: 0.85; }
+    .finding p strong { color: var(--text); opacity: 1; }
+
     pre {
       white-space: pre-wrap;
       word-break: break-word;
-      background: #0f172a;
-      color: #f8fafc;
-      border-radius: 6px;
+      background: var(--code-bg);
+      color: var(--code-text);
+      border-radius: 8px;
       padding: 14px 16px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 13px;
       margin: 12px 0 8px;
       overflow-x: auto;
     }
-    
+
     .copy {
       height: 32px;
       padding: 0 12px;
       font-size: 12px;
-      background: #f1f5f9;
-      color: #334155;
-      border: 1px solid #cbd5e1;
+      background: var(--unrated-bg);
+      color: var(--text);
+      border: 1px solid var(--line);
       margin-top: 6px;
     }
-    .copy:hover { background: #e2e8f0; color: #0f172a; }
-    
+    .copy:hover { background: var(--line); }
+    .copy.copied { background: var(--low); color: #fff; border-color: var(--low); }
+
     .muted { color: var(--muted); font-size: 13px; }
-    .muted a { color: #2563eb; text-decoration: none; }
+    .muted a { color: var(--low); text-decoration: none; }
     .muted a:hover { text-decoration: underline; }
-    
+
     .empty {
       background: var(--panel);
       border: 1px solid var(--line);
@@ -202,21 +276,31 @@
       color: var(--muted);
       font-size: 16px;
     }
+
+    @media (max-width: 600px) {
+      .toolbar { position: static; }
+      .finding-head { flex-direction: column; }
+    }
   </style>
 </head>
 <body>
   <header>
     <div class="header-content">
-      <h1>Security Audit Report</h1>
-      <p class="meta">Path: . · Sorted by severity</p>
+      <div>
+        <h1>Security Audit Report</h1>
+        <p class="meta">Path: . · Sorted by severity</p>
+      </div>
+      <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode">
+        <span id="theme-icon">🌙</span><span id="theme-label">Dark mode</span>
+      </button>
     </div>
   </header>
   <main>
     <section class="summary">
       <div class="metric"><span>Total</span><strong>17</strong></div>
-      <div class="metric"><span>High</span><strong>7</strong></div>
-      <div class="metric"><span>Medium</span><strong>5</strong></div>
-      <div class="metric"><span>Low</span><strong>5</strong></div>
+      <div class="metric m-high"><span>High</span><strong>7</strong></div>
+      <div class="metric m-med"><span>Medium</span><strong>5</strong></div>
+      <div class="metric m-low"><span>Low</span><strong>5</strong></div>
       <div class="metric"><span>Cache skipped</span><strong>0</strong></div>
     </section>
     <section class="notice"><strong>AI enriched</strong> · Gemini enrichment completed.</section>
@@ -229,12 +313,13 @@
         <option>LOW</option>
         <option>UNRATED</option>
       </select>
-      <button onclick="copyAll()">Copy JSON</button>
+      <button onclick="copyAll()" id="copy-all-btn">Copy JSON</button>
     </section>
-    <section id="findings"><article class="finding sev-HIGH" data-index="3">
+    <p class="result-count" id="result-count"></p>
+    <section id="findings"><article class="finding sev-HIGH" data-index="0">
   <div class="finding-head">
     <div>
-      <h2>🚨 Subprocess shell injection risk</h2>
+      <h2>🚨 Subprocess Call with `shell=True`</h2>
       <div class="loc">vulnerable_app.py:15</div>
       <div class="row">
         <span class="tool">bandit</span>
@@ -244,17 +329,17 @@
     </div>
     <span class="badge HIGH">HIGH</span>
   </div>
-  <p>The application uses subprocess with shell=True, which is highly vulnerable to command injection.</p>
-  <p><strong>Risk:</strong> Arbitrary command execution is possible if the input string passed to the shell is not properly validated and sanitized.</p>
-  <p><strong>Fix:</strong> Set shell=False and pass the command and its arguments as a list to avoid triggering a shell context.</p>
-  <pre>Secure the subprocess call in vulnerable_app.py:15 by setting shell=False and passing arguments as an array instead of a string.</pre>
-  <button class="copy" onclick="copyText(this.previousElementSibling.innerText)">Copy fix prompt</button>
+  <p>A `subprocess.Popen` call uses `shell=True`, which can introduce command injection vulnerabilities if user input is incorporated into the command string.</p>
+  <p><strong>Risk:</strong> When `shell=True` is used, the command string is processed by the shell. If an attacker can control any part of this string, they can inject arbitrary shell commands, leading to arbitrary code execution, data exfiltration, or denial of service.</p>
+  <p><strong>Fix:</strong> Refactor the `subprocess` call to avoid `shell=True`. Instead, pass the command and its arguments as a list to `subprocess.Popen`. Ensure all arguments derived from user input are properly sanitized and validated.</p>
+  <pre>Fix B602: Address `subprocess.Popen` with `shell=True` in `vulnerable_app.py` at line 15. Rewrite the call to pass arguments as a list to prevent command injection.</pre>
+  <button class="copy" onclick="copyText(this.previousElementSibling.innerText); flashCopied(this)">Copy fix prompt</button>
   <p class="muted"><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b602_subprocess_popen_with_shell_equals_true.html" target="_blank" rel="noopener">Reference</a></p>
 </article>
-<article class="finding sev-HIGH" data-index="4">
+<article class="finding sev-HIGH" data-index="1">
   <div class="finding-head">
     <div>
-      <h2>🚨 Use of weak cryptographic hash (MD5)</h2>
+      <h2>🚨 Use of Weak Hashing Algorithm (MD5)</h2>
       <div class="loc">vulnerable_app.py:20</div>
       <div class="row">
         <span class="tool">bandit</span>
@@ -264,17 +349,17 @@
     </div>
     <span class="badge HIGH">HIGH</span>
   </div>
-  <p>MD5 is cryptographically broken and should not be used for security-sensitive operations.</p>
-  <p><strong>Risk:</strong> MD5 is vulnerable to collision attacks, making it unsuitable for protecting passwords, data integrity checks, or digital signatures.</p>
-  <p><strong>Fix:</strong> Replace MD5 with a strong, collision-resistant cryptographic hash algorithm such as SHA-256 or SHA-3.</p>
-  <pre>Update the hashing function at vulnerable_app.py:20 to use a cryptographically secure algorithm like SHA-256 instead of MD5.</pre>
-  <button class="copy" onclick="copyText(this.previousElementSibling.innerText)">Copy fix prompt</button>
+  <p>The application uses the MD5 hashing algorithm for security-sensitive operations, which is known to be cryptographically weak.</p>
+  <p><strong>Risk:</strong> MD5 is susceptible to collision attacks, where two different inputs produce the same hash. This weakness can be exploited by attackers to forge digital signatures, tamper with data integrity checks, or bypass authentication mechanisms.</p>
+  <p><strong>Fix:</strong> Replace MD5 with a cryptographically stronger hashing algorithm, such as SHA-256 or SHA-3 (e.g., `hashlib.sha256`). If hashing passwords, use a dedicated password hashing function like bcrypt or scrypt.</p>
+  <pre>Fix B324: Replace weak MD5 hash with a stronger algorithm (e.g., SHA-256) in `vulnerable_app.py` at line 20 for security-sensitive operations.</pre>
+  <button class="copy" onclick="copyText(this.previousElementSibling.innerText); flashCopied(this)">Copy fix prompt</button>
   <p class="muted"><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b324_hashlib.html" target="_blank" rel="noopener">Reference</a></p>
 </article>
-<article class="finding sev-HIGH" data-index="9">
+<article class="finding sev-HIGH" data-index="2">
   <div class="finding-head">
     <div>
-      <h2>🚨 Flask debug mode enabled in production</h2>
+      <h2>🚨 Flask Debug Mode Enabled in Production</h2>
       <div class="loc">vulnerable_app.py:49</div>
       <div class="row">
         <span class="tool">bandit</span>
@@ -284,17 +369,17 @@
     </div>
     <span class="badge HIGH">HIGH</span>
   </div>
-  <p>Running Flask with debug=True enables an interactive debugger, exposing the application to Remote Code Execution.</p>
-  <p><strong>Risk:</strong> The Werkzeug debugger allows unauthorized users to execute arbitrary code within the application process.</p>
-  <p><strong>Fix:</strong> Ensure that debug=False is set in production environments and use a proper WSGI server like Gunicorn.</p>
-  <pre>Disable debug mode at vulnerable_app.py:49 to secure the application against remote code execution during deployment.</pre>
-  <button class="copy" onclick="copyText(this.previousElementSibling.innerText)">Copy fix prompt</button>
+  <p>The Flask application is configured with `debug=True`, which exposes the Werkzeug debugger. This mode is intended for development and should never be used in production environments.</p>
+  <p><strong>Risk:</strong> Enabling debug mode in a production Flask application provides an attacker with direct access to the Werkzeug debugger. This debugger can execute arbitrary Python code on the server, leading to complete system compromise, data exfiltration, and unauthorized access.</p>
+  <p><strong>Fix:</strong> Ensure `debug=False` when deploying Flask applications to production. Debug mode should only be used during development, and proper error logging should be configured for production environments.</p>
+  <pre>Fix B201: Disable Flask debug mode (`debug=False`) in `vulnerable_app.py` at line 49 for production environments to prevent arbitrary code execution via the Werkzeug debugger.</pre>
+  <button class="copy" onclick="copyText(this.previousElementSibling.innerText); flashCopied(this)">Copy fix prompt</button>
   <p class="muted"><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b201_flask_debug_true.html" target="_blank" rel="noopener">Reference</a></p>
 </article>
-<article class="finding sev-HIGH" data-index="13">
+<article class="finding sev-HIGH" data-index="3">
   <div class="finding-head">
     <div>
-      <h2>🚨 Hardcoded AWS Access Key Detected</h2>
+      <h2>🚨 Exposed AWS Access Key in Source Code</h2>
       <div class="loc">vulnerable_app.py:8</div>
       <div class="row">
         <span class="tool">detect-secrets</span>
@@ -304,14 +389,14 @@
     </div>
     <span class="badge HIGH">HIGH</span>
   </div>
-  <p>An AWS Access Key was found hardcoded directly in the source code. This credential grants programmatic access to AWS resources.</p>
-  <p><strong>Risk:</strong> If this AWS Access Key is valid, an attacker could use it to gain unauthorized access to AWS services and data associated with the account. This could lead to data breaches, resource manipulation, or significant financial costs.</p>
-  <p><strong>Fix:</strong> Immediately remove the hardcoded AWS Access Key from the repository. Invalidate and rotate the exposed key in your AWS console. Configure the application to retrieve AWS credentials securely at runtime, using environment variables, AWS IAM roles, or a dedicated secrets management service (e.g., AWS Secrets Manager, HashiCorp Vault).</p>
-  <pre>Remediate exposed AWS Access Key (aws_access_key) in vulnerable_app.py:8. Issue: Hardcoded credential.</pre>
-  <button class="copy" onclick="copyText(this.previousElementSibling.innerText)">Copy fix prompt</button>
+  <p>An AWS Access Key ID, which grants programmatic access to AWS resources, has been detected directly embedded in the source code.</p>
+  <p><strong>Risk:</strong> If this AWS Access Key is valid and active, an attacker could use it to gain unauthorized access to your AWS account and its associated resources. This could lead to data breaches, unauthorized resource creation/deletion, service disruption, and significant financial costs. This is a severe credential exposure vulnerability (CWE-798).</p>
+  <p><strong>Fix:</strong> Immediately revoke or rotate the exposed AWS Access Key. Remove the hardcoded key from the repository&#x27;s history (e.g., using `git filter-repo` or `git BFG`). Configure your application to retrieve AWS credentials securely at runtime, preferably from an AWS IAM Role, environment variables, or a dedicated secret management service like AWS Secrets Manager or HashiCorp Vault.</p>
+  <pre>Vulnerability: Exposed AWS Access Key. Severity: HIGH. File: vulnerable_app.py:8. Recommendation: Rotate and remove the hardcoded key, use a secret manager (CWE-798).</pre>
+  <button class="copy" onclick="copyText(this.previousElementSibling.innerText); flashCopied(this)">Copy fix prompt</button>
   <p class="muted"><a href="https://cwe.mitre.org/data/definitions/798.html" target="_blank" rel="noopener">Reference</a></p>
 </article>
-<article class="finding sev-HIGH" data-index="14">
+<article class="finding sev-HIGH" data-index="4">
   <div class="finding-head">
     <div>
       <h2>🚨 High Entropy Base64 String Detected</h2>
@@ -324,14 +409,14 @@
     </div>
     <span class="badge HIGH">HIGH</span>
   </div>
-  <p>A high-entropy Base64 encoded string was identified in the source code, which often indicates the presence of an obfuscated secret, such as an API key or cryptographic material.</p>
-  <p><strong>Risk:</strong> If this Base64 string decodes to a valid secret (e.g., an API key, password, or encryption key), an attacker could decode and use it for unauthorized access to systems or data. This exposes sensitive assets to compromise.</p>
-  <p><strong>Fix:</strong> Remove the identified high-entropy Base64 string from the repository. If it represents a valid secret, rotate the corresponding credential and store it securely in a dedicated secrets management solution (e.g., environment variables, a secrets manager, or a CI/CD secret store) at runtime, rather than embedding it in code.</p>
-  <pre>Resolve base64_high_entropy_string in vulnerable_app.py:9. Issue: Potentially hardcoded obfuscated secret.</pre>
-  <button class="copy" onclick="copyText(this.previousElementSibling.innerText)">Copy fix prompt</button>
+  <p>A Base64 encoded string with high entropy has been identified, which is indicative of a potentially encoded secret or key being hardcoded.</p>
+  <p><strong>Risk:</strong> High-entropy Base64 strings often represent cryptographic keys, API tokens, or other sensitive credentials. If this string decodes to a valid secret, an attacker could use it for unauthorized access to systems or data. This constitutes a severe credential exposure vulnerability (CWE-798).</p>
+  <p><strong>Fix:</strong> Confirm if the detected string is indeed a secret. If so, immediately revoke or rotate the secret. Remove the hardcoded string from the repository&#x27;s history. Implement a secure method for secret management, such as environment variables, a dedicated secret management service (e.g., AWS Secrets Manager, HashiCorp Vault), or secure CI/CD secrets.</p>
+  <pre>Vulnerability: Exposed High Entropy Base64 String (potential secret). Severity: HIGH. File: vulnerable_app.py:9. Recommendation: Verify, then revoke/rotate and secure the secret (CWE-798).</pre>
+  <button class="copy" onclick="copyText(this.previousElementSibling.innerText); flashCopied(this)">Copy fix prompt</button>
   <p class="muted"><a href="https://cwe.mitre.org/data/definitions/798.html" target="_blank" rel="noopener">Reference</a></p>
 </article>
-<article class="finding sev-HIGH" data-index="15">
+<article class="finding sev-HIGH" data-index="5">
   <div class="finding-head">
     <div>
       <h2>🚨 Hardcoded &#x27;Secret Keyword&#x27; Detected</h2>
@@ -344,14 +429,14 @@
     </div>
     <span class="badge HIGH">HIGH</span>
   </div>
-  <p>A string containing a &#x27;secret&#x27; keyword or a value matching known secret patterns was found hardcoded in the source code. This often indicates the presence of a password, API key, or sensitive token.</p>
-  <p><strong>Risk:</strong> If the detected string is a legitimate secret, its exposure in the repository allows unauthorized parties to discover and use it. This can lead to account takeovers, data breaches, or unauthorized access to sensitive systems.</p>
-  <p><strong>Fix:</strong> Remove the hardcoded secret keyword and its associated value from the repository. If this represents an active credential, invalidate and rotate it immediately. Implement a secure method for secret management, such as environment variables, a dedicated secrets manager, or CI/CD secrets, to inject credentials at runtime without committing them to version control.</p>
-  <pre>Address secret_keyword finding in vulnerable_app.py:9. Issue: Hardcoded sensitive information.</pre>
-  <button class="copy" onclick="copyText(this.previousElementSibling.innerText)">Copy fix prompt</button>
+  <p>A string containing a common &#x27;secret keyword&#x27; (e.g., &#x27;password&#x27;, &#x27;API_KEY&#x27;) has been identified, suggesting a sensitive credential might be hardcoded.</p>
+  <p><strong>Risk:</strong> Hardcoding strings containing secret keywords often indicates the presence of sensitive credentials like passwords, API keys, or tokens. If these are active and valid, an attacker could exploit them for unauthorized access, data exfiltration, or control over resources. This is a critical credential exposure vulnerability (CWE-798).</p>
+  <p><strong>Fix:</strong> Verify if the identified keyword is indeed part of an active secret. If so, immediately revoke or rotate the secret. Remove the hardcoded string from the repository&#x27;s history. Migrate to a secure secret management solution, such as environment variables, a dedicated secret management service (e.g., HashiCorp Vault, Azure Key Vault), or secure CI/CD secret injection.</p>
+  <pre>Vulnerability: Hardcoded secret keyword (potential credential). Severity: HIGH. File: vulnerable_app.py:9. Recommendation: Verify, then revoke/rotate and secure the secret via a manager (CWE-798).</pre>
+  <button class="copy" onclick="copyText(this.previousElementSibling.innerText); flashCopied(this)">Copy fix prompt</button>
   <p class="muted"><a href="https://cwe.mitre.org/data/definitions/798.html" target="_blank" rel="noopener">Reference</a></p>
 </article>
-<article class="finding sev-HIGH" data-index="16">
+<article class="finding sev-HIGH" data-index="6">
   <div class="finding-head">
     <div>
       <h2>🚨 Hardcoded &#x27;Secret Keyword&#x27; Detected</h2>
@@ -364,17 +449,17 @@
     </div>
     <span class="badge HIGH">HIGH</span>
   </div>
-  <p>A string containing a &#x27;secret&#x27; keyword or a value matching known secret patterns was found hardcoded in the source code. This often indicates the presence of a password, API key, or sensitive token.</p>
-  <p><strong>Risk:</strong> If the detected string is a legitimate secret, its exposure in the repository allows unauthorized parties to discover and use it. This can lead to account takeovers, data breaches, or unauthorized access to sensitive systems.</p>
-  <p><strong>Fix:</strong> Remove the hardcoded secret keyword and its associated value from the repository. If this represents an active credential, invalidate and rotate it immediately. Implement a secure method for secret management, such as environment variables, a dedicated secrets manager, or CI/CD secrets, to inject credentials at runtime without committing them to version control.</p>
-  <pre>Address secret_keyword finding in vulnerable_app.py:10. Issue: Hardcoded sensitive information.</pre>
-  <button class="copy" onclick="copyText(this.previousElementSibling.innerText)">Copy fix prompt</button>
+  <p>Another instance of a string containing a common &#x27;secret keyword&#x27; has been identified, indicating a potential hardcoded sensitive credential.</p>
+  <p><strong>Risk:</strong> Similar to the previous finding, hardcoded strings with secret keywords represent a high risk of exposing sensitive credentials (e.g., API keys, database passwords). If exploited, an attacker could gain unauthorized access to critical systems or data, leading to severe security breaches. This is a critical credential exposure vulnerability (CWE-798).</p>
+  <p><strong>Fix:</strong> Confirm if this detected keyword is part of an active secret. If confirmed, revoke or rotate the secret immediately. Erase the hardcoded string from the repository&#x27;s history. Implement a robust secret management strategy, utilizing environment variables or a dedicated secret management service (e.g., Google Secret Manager, CyberArk) for all sensitive data.</p>
+  <pre>Vulnerability: Hardcoded secret keyword (potential credential). Severity: HIGH. File: vulnerable_app.py:10. Recommendation: Verify, then revoke/rotate and secure the secret via a manager (CWE-798).</pre>
+  <button class="copy" onclick="copyText(this.previousElementSibling.innerText); flashCopied(this)">Copy fix prompt</button>
   <p class="muted"><a href="https://cwe.mitre.org/data/definitions/798.html" target="_blank" rel="noopener">Reference</a></p>
 </article>
-<article class="finding sev-MEDIUM" data-index="5">
+<article class="finding sev-MEDIUM" data-index="7">
   <div class="finding-head">
     <div>
-      <h2>⚠️ Potential SQL injection vulnerability</h2>
+      <h2>⚠️ Possible SQL Injection via String Concatenation</h2>
       <div class="loc">vulnerable_app.py:25</div>
       <div class="row">
         <span class="tool">bandit</span>
@@ -384,17 +469,17 @@
     </div>
     <span class="badge MEDIUM">MEDIUM</span>
   </div>
-  <p>Database queries constructed with string concatenation may lead to SQL injection.</p>
-  <p><strong>Risk:</strong> Attackers can manipulate input to execute arbitrary SQL commands, resulting in unauthorized data access or deletion.</p>
-  <p><strong>Fix:</strong> Use parameterized queries (prepared statements) provided by the database driver to separate query structure from user input.</p>
-  <pre>Implement parameterized queries at vulnerable_app.py:25 to sanitize input and prevent SQL injection attacks.</pre>
-  <button class="copy" onclick="copyText(this.previousElementSibling.innerText)">Copy fix prompt</button>
+  <p>SQL queries are being constructed using string concatenation, which can lead to SQL injection vulnerabilities if user-supplied input is not properly sanitized or parameterized.</p>
+  <p><strong>Risk:</strong> An attacker could manipulate user input to inject malicious SQL code into the query, potentially gaining unauthorized access to the database, altering or deleting data, or escalating privileges.</p>
+  <p><strong>Fix:</strong> Always use parameterized queries (prepared statements) or an ORM (Object-Relational Mapper) when constructing SQL queries, especially when incorporating user input. This ensures that input data is treated as values and not executable SQL code.</p>
+  <pre>Fix B608: Prevent SQL injection in `vulnerable_app.py` at line 25 by using parameterized queries or an ORM instead of string concatenation for SQL statements.</pre>
+  <button class="copy" onclick="copyText(this.previousElementSibling.innerText); flashCopied(this)">Copy fix prompt</button>
   <p class="muted"><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html" target="_blank" rel="noopener">Reference</a></p>
 </article>
-<article class="finding sev-MEDIUM" data-index="6">
+<article class="finding sev-MEDIUM" data-index="8">
   <div class="finding-head">
     <div>
-      <h2>⚠️ Unsafe YAML deserialization</h2>
+      <h2>⚠️ Unsafe YAML Deserialization</h2>
       <div class="loc">vulnerable_app.py:32</div>
       <div class="row">
         <span class="tool">bandit</span>
@@ -404,17 +489,17 @@
     </div>
     <span class="badge MEDIUM">MEDIUM</span>
   </div>
-  <p>The application uses yaml.load(), which can instantiate arbitrary Python objects, leading to RCE.</p>
-  <p><strong>Risk:</strong> A malicious payload can be crafted to execute system commands during the deserialization process.</p>
-  <p><strong>Fix:</strong> Use the yaml.safe_load() function to restrict deserialization to simple, native data types.</p>
-  <pre>Switch to yaml.safe_load() at vulnerable_app.py:32 to safely deserialize user-provided YAML inputs.</pre>
-  <button class="copy" onclick="copyText(this.previousElementSibling.innerText)">Copy fix prompt</button>
+  <p>The `yaml.load()` function is used without specifying a safe loader, which can lead to arbitrary code execution if parsing untrusted YAML data.</p>
+  <p><strong>Risk:</strong> When `yaml.load()` is used with untrusted input, an attacker can craft a malicious YAML document to instantiate arbitrary Python objects. This can lead to arbitrary code execution, denial of service, or other severe system compromises.</p>
+  <p><strong>Fix:</strong> Replace `yaml.load()` with `yaml.safe_load()` for parsing YAML documents from untrusted sources. `safe_load` limits the types of Python objects that can be constructed, mitigating the risk of arbitrary code execution.</p>
+  <pre>Fix B506: Replace `yaml.load()` with `yaml.safe_load()` in `vulnerable_app.py` at line 32 to prevent unsafe deserialization and arbitrary code execution.</pre>
+  <button class="copy" onclick="copyText(this.previousElementSibling.innerText); flashCopied(this)">Copy fix prompt</button>
   <p class="muted"><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b506_yaml_load.html" target="_blank" rel="noopener">Reference</a></p>
 </article>
-<article class="finding sev-MEDIUM" data-index="7">
+<article class="finding sev-MEDIUM" data-index="9">
   <div class="finding-head">
     <div>
-      <h2>⚠️ Insecure use of eval() function</h2>
+      <h2>⚠️ Unsafe Use of `eval()` Function</h2>
       <div class="loc">vulnerable_app.py:37</div>
       <div class="row">
         <span class="tool">bandit</span>
@@ -424,17 +509,17 @@
     </div>
     <span class="badge MEDIUM">MEDIUM</span>
   </div>
-  <p>Use of eval() allows for arbitrary code execution based on input strings.</p>
-  <p><strong>Risk:</strong> If an attacker can control the input to eval(), they can execute arbitrary Python commands on the system.</p>
-  <p><strong>Fix:</strong> Use ast.literal_eval() to parse only safe, literal Python data structures, or avoid evaluation entirely.</p>
-  <pre>Replace the dangerous eval() call in vulnerable_app.py:37 with ast.literal_eval() or a structured data parser.</pre>
-  <button class="copy" onclick="copyText(this.previousElementSibling.innerText)">Copy fix prompt</button>
+  <p>The `eval()` function is used, which can execute arbitrary code if it processes untrusted input.</p>
+  <p><strong>Risk:</strong> If `eval()` is used with input that an attacker can control, they can inject and execute arbitrary Python code. This can lead to full system compromise, data exfiltration, or denial of service.</p>
+  <p><strong>Fix:</strong> Avoid using `eval()` with untrusted or user-supplied input. If you need to evaluate literal Python expressions, use `ast.literal_eval()` instead, which safely evaluates expressions containing only Python literals (strings, numbers, tuples, lists, dicts, booleans, and None).</p>
+  <pre>Fix B307: Replace `eval()` with `ast.literal_eval()` or an alternative safe parsing method in `vulnerable_app.py` at line 37 to prevent arbitrary code execution.</pre>
+  <button class="copy" onclick="copyText(this.previousElementSibling.innerText); flashCopied(this)">Copy fix prompt</button>
   <p class="muted"><a href="https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b307-eval" target="_blank" rel="noopener">Reference</a></p>
 </article>
-<article class="finding sev-MEDIUM" data-index="8">
+<article class="finding sev-MEDIUM" data-index="10">
   <div class="finding-head">
     <div>
-      <h2>⚠️ Potential Server-Side Request Forgery (SSRF) in urlopen</h2>
+      <h2>⚠️ Unrestricted URL Access with `urllib.urlopen`</h2>
       <div class="loc">vulnerable_app.py:42</div>
       <div class="row">
         <span class="tool">bandit</span>
@@ -444,17 +529,17 @@
     </div>
     <span class="badge MEDIUM">MEDIUM</span>
   </div>
-  <p>The application makes network requests to user-supplied URLs without restricting the protocol scheme.</p>
-  <p><strong>Risk:</strong> An attacker might use the &#x27;file://&#x27; or other local protocols to access sensitive files on the server or scan internal network services.</p>
-  <p><strong>Fix:</strong> Validate that the URL uses an expected protocol (e.g., http/https) and verify the hostname against a whitelist.</p>
-  <pre>Apply protocol validation to the URL request at vulnerable_app.py:42 to prevent SSRF vulnerabilities.</pre>
-  <button class="copy" onclick="copyText(this.previousElementSibling.innerText)">Copy fix prompt</button>
+  <p>The `urllib.urlopen()` function is used, which can allow access to local files (`file://` scheme) or other potentially sensitive resources if an attacker controls the URL input.</p>
+  <p><strong>Risk:</strong> If an attacker can provide a malicious URL, they might exploit this to read arbitrary local files (e.g., `/etc/passwd`), initiate server-side request forgery (SSRF) attacks, or access internal network resources, potentially leading to information disclosure or system compromise.</p>
+  <p><strong>Fix:</strong> Before opening a URL from an untrusted source, validate and sanitize the URL scheme to only permit expected protocols like `http://` or `https://`. Consider using a safer library or stricter input validation to prevent access to unintended schemes (e.g., `file://`).</p>
+  <pre>Fix B310: Validate URL schemes for `urllib.urlopen` in `vulnerable_app.py` at line 42 to prevent access to unintended local files or internal resources (SSRF).</pre>
+  <button class="copy" onclick="copyText(this.previousElementSibling.innerText); flashCopied(this)">Copy fix prompt</button>
   <p class="muted"><a href="https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b310-urllib-urlopen" target="_blank" rel="noopener">Reference</a></p>
 </article>
-<article class="finding sev-MEDIUM" data-index="10">
+<article class="finding sev-MEDIUM" data-index="11">
   <div class="finding-head">
     <div>
-      <h2>⚠️ Binding application to all network interfaces</h2>
+      <h2>⚠️ Binding to All Network Interfaces</h2>
       <div class="loc">vulnerable_app.py:49</div>
       <div class="row">
         <span class="tool">bandit</span>
@@ -464,17 +549,17 @@
     </div>
     <span class="badge MEDIUM">MEDIUM</span>
   </div>
-  <p>Binding a service to 0.0.0.0 makes the application accessible on all network interfaces, including public ones.</p>
-  <p><strong>Risk:</strong> The application may be exposed to the public internet unexpectedly if intended only for internal/local communication.</p>
-  <p><strong>Fix:</strong> Bind the application specifically to 127.0.0.1 or a dedicated local network interface if external access is not required.</p>
-  <pre>Update the host binding configuration at vulnerable_app.py:49 to restrict access to local network interfaces only.</pre>
-  <button class="copy" onclick="copyText(this.previousElementSibling.innerText)">Copy fix prompt</button>
+  <p>The application is configured to bind to all available network interfaces (e.g., `0.0.0.0`), making it accessible from any network segment.</p>
+  <p><strong>Risk:</strong> Binding to all interfaces can expose services that are not intended to be publicly accessible. If there are any vulnerabilities in the service, they could be exploited from external networks, increasing the attack surface and potential for compromise.</p>
+  <p><strong>Fix:</strong> Bind the application to specific, trusted network interfaces or `127.0.0.1` (localhost) if it&#x27;s only intended for local access. Avoid binding to `0.0.0.0` unless explicitly required and secured by a firewall.</p>
+  <pre>Fix B104: Restrict network interface binding in `vulnerable_app.py` at line 49 to specific, trusted IPs instead of `0.0.0.0` to reduce exposure.</pre>
+  <button class="copy" onclick="copyText(this.previousElementSibling.innerText); flashCopied(this)">Copy fix prompt</button>
   <p class="muted"><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b104_hardcoded_bind_all_interfaces.html" target="_blank" rel="noopener">Reference</a></p>
 </article>
-<article class="finding sev-LOW" data-index="0">
+<article class="finding sev-LOW" data-index="12">
   <div class="finding-head">
     <div>
-      <h2>ℹ️ Unsafe subprocess module usage</h2>
+      <h2>ℹ️ Insecure Use of subprocess Module</h2>
       <div class="loc">vulnerable_app.py:2</div>
       <div class="row">
         <span class="tool">bandit</span>
@@ -484,17 +569,17 @@
     </div>
     <span class="badge LOW">LOW</span>
   </div>
-  <p>Importing the &#x27;subprocess&#x27; module can be dangerous if the underlying commands are constructed using untrusted input.</p>
-  <p><strong>Risk:</strong> If user-supplied data influences the commands executed by the subprocess module, it can lead to command injection.</p>
-  <p><strong>Fix:</strong> Evaluate if the subprocess module is necessary. If used, ensure input is sanitized and arguments are passed as a list rather than a shell string.</p>
-  <pre>Refactor the import of &#x27;subprocess&#x27; in vulnerable_app.py:2 to ensure that any execution of system processes is done using secure practices and hardened input handling.</pre>
-  <button class="copy" onclick="copyText(this.previousElementSibling.innerText)">Copy fix prompt</button>
+  <p>The `subprocess` module, when used with `shell=True` or when arbitrary commands are executed, can introduce command injection vulnerabilities.</p>
+  <p><strong>Risk:</strong> If external input can influence the commands executed via `subprocess`, an attacker could inject malicious commands, leading to arbitrary code execution or system compromise.</p>
+  <p><strong>Fix:</strong> Avoid using `subprocess.call`, `subprocess.run`, `subprocess.Popen` with `shell=True`. Instead, pass a list of arguments directly to the command to prevent shell injection. Ensure all inputs are properly sanitized.</p>
+  <pre>Fix B404: Insecure use of subprocess module in `vulnerable_app.py` at line 2. Ensure `subprocess` calls do not allow command injection by avoiding `shell=True` and sanitizing inputs.</pre>
+  <button class="copy" onclick="copyText(this.previousElementSibling.innerText); flashCopied(this)">Copy fix prompt</button>
   <p class="muted"><a href="https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b404-import-subprocess" target="_blank" rel="noopener">Reference</a></p>
 </article>
-<article class="finding sev-LOW" data-index="1">
+<article class="finding sev-LOW" data-index="13">
   <div class="finding-head">
     <div>
-      <h2>ℹ️ Hardcoded password string found</h2>
+      <h2>ℹ️ Hardcoded Password String</h2>
       <div class="loc">vulnerable_app.py:9</div>
       <div class="row">
         <span class="tool">bandit</span>
@@ -504,17 +589,17 @@
     </div>
     <span class="badge LOW">LOW</span>
   </div>
-  <p>A literal string appears to contain a hardcoded password or credential.</p>
-  <p><strong>Risk:</strong> Hardcoded credentials stored in source code are easily accessible via version control history, leading to unauthorized access.</p>
-  <p><strong>Fix:</strong> Remove the hardcoded secret from the source code and utilize environment variables or a secure secret management service.</p>
-  <pre>Remove hardcoded credentials found at vulnerable_app.py:9 and migrate them to an external secrets vault or configuration file.</pre>
-  <button class="copy" onclick="copyText(this.previousElementSibling.innerText)">Copy fix prompt</button>
+  <p>A password or sensitive credential appears to be hardcoded directly within the source code.</p>
+  <p><strong>Risk:</strong> Hardcoded credentials can be easily discovered by attackers, potentially leading to unauthorized access to systems or data if the code repository or compiled application is compromised.</p>
+  <p><strong>Fix:</strong> Remove hardcoded passwords and other sensitive credentials from the codebase. Store them securely using environment variables, a secrets management service (e.g., HashiCorp Vault, AWS Secrets Manager), or a configuration management system.</p>
+  <pre>Fix B105: Remove hardcoded password from `vulnerable_app.py` at line 9. Use secure environment variables or a secrets management system instead.</pre>
+  <button class="copy" onclick="copyText(this.previousElementSibling.innerText); flashCopied(this)">Copy fix prompt</button>
   <p class="muted"><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html" target="_blank" rel="noopener">Reference</a></p>
 </article>
-<article class="finding sev-LOW" data-index="2">
+<article class="finding sev-LOW" data-index="14">
   <div class="finding-head">
     <div>
-      <h2>ℹ️ Hardcoded password string found</h2>
+      <h2>ℹ️ Hardcoded Password String</h2>
       <div class="loc">vulnerable_app.py:10</div>
       <div class="row">
         <span class="tool">bandit</span>
@@ -524,17 +609,17 @@
     </div>
     <span class="badge LOW">LOW</span>
   </div>
-  <p>A potential password literal was detected in the code.</p>
-  <p><strong>Risk:</strong> Storing secrets in plain text within the codebase poses a significant risk of exposure to unauthorized parties.</p>
-  <p><strong>Fix:</strong> Replace the hardcoded value with a reference to an environment variable or a managed secrets provider (e.g., AWS Secrets Manager, Vault).</p>
-  <pre>Eliminate the hardcoded password at vulnerable_app.py:10 by implementing an secure environment variable retrieval pattern.</pre>
-  <button class="copy" onclick="copyText(this.previousElementSibling.innerText)">Copy fix prompt</button>
+  <p>A password or sensitive credential appears to be hardcoded directly within the source code.</p>
+  <p><strong>Risk:</strong> Hardcoded credentials can be easily discovered by attackers, potentially leading to unauthorized access to systems or data if the code repository or compiled application is compromised.</p>
+  <p><strong>Fix:</strong> Remove hardcoded passwords and other sensitive credentials from the codebase. Store them securely using environment variables, a secrets management service (e.g., HashiCorp Vault, AWS Secrets Manager), or a configuration management system.</p>
+  <pre>Fix B105: Remove hardcoded password from `vulnerable_app.py` at line 10. Use secure environment variables or a secrets management system instead.</pre>
+  <button class="copy" onclick="copyText(this.previousElementSibling.innerText); flashCopied(this)">Copy fix prompt</button>
   <p class="muted"><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html" target="_blank" rel="noopener">Reference</a></p>
 </article>
-<article class="finding sev-LOW" data-index="11">
+<article class="finding sev-LOW" data-index="15">
   <div class="finding-head">
     <div>
-      <h2>ℹ️ Unnecessary use of shell process execution</h2>
+      <h2>ℹ️ Potentially Unsafe Process Start with Shell</h2>
       <div class="loc">vulnerable_app.py:53</div>
       <div class="row">
         <span class="tool">bandit</span>
@@ -544,17 +629,17 @@
     </div>
     <span class="badge LOW">LOW</span>
   </div>
-  <p>Spawning a process through the system shell is unnecessary and potentially risky.</p>
-  <p><strong>Risk:</strong> While currently appearing safe, using a shell increases the attack surface for command injection if inputs change in the future.</p>
-  <p><strong>Fix:</strong> Execute the command directly without invoking the system shell (e.g., using subprocess.run with shell=False).</p>
-  <pre>Refactor the process execution at vulnerable_app.py:53 to bypass the system shell, which improves overall security posture.</pre>
-  <button class="copy" onclick="copyText(this.previousElementSibling.innerText)">Copy fix prompt</button>
+  <p>A process is being started using a shell, which, while seemingly safe in this context, can introduce vulnerabilities if external input is ever incorporated or if the shell environment changes.</p>
+  <p><strong>Risk:</strong> Although `shell=True` might appear safe when the command is static, future modifications or unforeseen circumstances could introduce user input. This opens a potential pathway for command injection, leading to arbitrary code execution.</p>
+  <p><strong>Fix:</strong> Always prefer executing commands directly by passing a list of arguments to `subprocess.run` or `subprocess.Popen` without `shell=True`. This avoids the parsing ambiguities and potential injection vectors introduced by the shell.</p>
+  <pre>Fix B605: Refactor process start in `vulnerable_app.py` at line 53 to avoid using a shell (e.g., `shell=True`) to prevent potential command injection vulnerabilities.</pre>
+  <button class="copy" onclick="copyText(this.previousElementSibling.innerText); flashCopied(this)">Copy fix prompt</button>
   <p class="muted"><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b605_start_process_with_a_shell.html" target="_blank" rel="noopener">Reference</a></p>
 </article>
-<article class="finding sev-LOW" data-index="12">
+<article class="finding sev-LOW" data-index="16">
   <div class="finding-head">
     <div>
-      <h2>ℹ️ Potential Command Injection via Partial Executable Path</h2>
+      <h2>ℹ️ Unsafe Process Execution with Partial Path</h2>
       <div class="loc">vulnerable_app.py:53</div>
       <div class="row">
         <span class="tool">bandit</span>
@@ -564,28 +649,86 @@
     </div>
     <span class="badge LOW">LOW</span>
   </div>
-  <p>The application starts an external process using a partial or relative path to the executable, which can lead to unexpected command execution.</p>
-  <p><strong>Risk:</strong> If the application&#x27;s environment variables (e.g., PATH on Linux/macOS, or current directory search order on Windows) are manipulated, an attacker could inject malicious executables that get run instead of the intended program. This can lead to arbitrary code execution, privilege escalation, or other system compromise.</p>
-  <p><strong>Fix:</strong> Always specify the full, absolute path to executables when starting external processes. Alternatively, use platform-specific mechanisms to securely locate executables, ensuring that the search path is not user-controlled or easily manipulated.</p>
-  <pre>Address B607: Prevent command injection by specifying full executable paths in vulnerable_app.py:53.</pre>
-  <button class="copy" onclick="copyText(this.previousElementSibling.innerText)">Copy fix prompt</button>
+  <p>The application initiates a new process using an executable path that is not fully qualified, which can lead to unintended program execution.</p>
+  <p><strong>Risk:</strong> Using partial executable paths can lead to a command injection vulnerability (CWE-78), where a malicious actor could manipulate the PATH environment variable to execute an arbitrary program instead of the intended one, potentially leading to privilege escalation or system compromise. This risk is elevated if the path or command is influenced by user input.</p>
+  <p><strong>Fix:</strong> Always use a fully qualified (absolute) path for executables when starting new processes. Alternatively, ensure that the PATH environment variable is securely controlled and sanitized, especially when dealing with untrusted input. Consult the `subprocess` module documentation for best practices regarding secure process execution.</p>
+  <pre>Vulnerability: Unsafe process execution. Severity: LOW. File: vulnerable_app.py:53. Recommendation: Use a fully qualified path for executables to prevent command injection (CWE-78).</pre>
+  <button class="copy" onclick="copyText(this.previousElementSibling.innerText); flashCopied(this)">Copy fix prompt</button>
   <p class="muted"><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b607_start_process_with_partial_path.html" target="_blank" rel="noopener">Reference</a></p>
 </article></section>
   </main>
-  <script id="findings-data" type="application/json">[{"id": "4973026931", "title": "Subprocess shell injection risk", "severity": "HIGH", "category": "code_vulnerability", "tool": "bandit", "rule_id": "B602", "rule_name": "subprocess_popen_with_shell_equals_true", "location": {"file": "vulnerable_app.py", "line": 15}, "summary": "The application uses subprocess with shell=True, which is highly vulnerable to command injection.", "risk": "Arbitrary command execution is possible if the input string passed to the shell is not properly validated and sanitized.", "recommended_fix": "Set shell=False and pass the command and its arguments as a list to avoid triggering a shell context.", "safe_for_ai_copy": "Secure the subprocess call in vulnerable_app.py:15 by setting shell=False and passing arguments as an array instead of a string.", "references": ["https://bandit.readthedocs.io/en/1.9.4/plugins/b602_subprocess_popen_with_shell_equals_true.html"], "metadata": {"confidence": "HIGH", "cwe": 78, "fix_versions": [], "aliases": []}, "_index": 3}, {"id": "573ea0d887", "title": "Use of weak cryptographic hash (MD5)", "severity": "HIGH", "category": "code_vulnerability", "tool": "bandit", "rule_id": "B324", "rule_name": "hashlib", "location": {"file": "vulnerable_app.py", "line": 20}, "summary": "MD5 is cryptographically broken and should not be used for security-sensitive operations.", "risk": "MD5 is vulnerable to collision attacks, making it unsuitable for protecting passwords, data integrity checks, or digital signatures.", "recommended_fix": "Replace MD5 with a strong, collision-resistant cryptographic hash algorithm such as SHA-256 or SHA-3.", "safe_for_ai_copy": "Update the hashing function at vulnerable_app.py:20 to use a cryptographically secure algorithm like SHA-256 instead of MD5.", "references": ["https://bandit.readthedocs.io/en/1.9.4/plugins/b324_hashlib.html"], "metadata": {"confidence": "HIGH", "cwe": 327, "fix_versions": [], "aliases": []}, "_index": 4}, {"id": "e04dc63317", "title": "Flask debug mode enabled in production", "severity": "HIGH", "category": "code_vulnerability", "tool": "bandit", "rule_id": "B201", "rule_name": "flask_debug_true", "location": {"file": "vulnerable_app.py", "line": 49}, "summary": "Running Flask with debug=True enables an interactive debugger, exposing the application to Remote Code Execution.", "risk": "The Werkzeug debugger allows unauthorized users to execute arbitrary code within the application process.", "recommended_fix": "Ensure that debug=False is set in production environments and use a proper WSGI server like Gunicorn.", "safe_for_ai_copy": "Disable debug mode at vulnerable_app.py:49 to secure the application against remote code execution during deployment.", "references": ["https://bandit.readthedocs.io/en/1.9.4/plugins/b201_flask_debug_true.html"], "metadata": {"confidence": "MEDIUM", "cwe": 94, "fix_versions": [], "aliases": []}, "_index": 9}, {"id": "5430fe38ac", "title": "Hardcoded AWS Access Key Detected", "severity": "HIGH", "category": "exposed_secret", "tool": "detect-secrets", "rule_id": "aws_access_key", "rule_name": "AWS Access Key", "location": {"file": "vulnerable_app.py", "line": 8}, "summary": "An AWS Access Key was found hardcoded directly in the source code. This credential grants programmatic access to AWS resources.", "risk": "If this AWS Access Key is valid, an attacker could use it to gain unauthorized access to AWS services and data associated with the account. This could lead to data breaches, resource manipulation, or significant financial costs.", "recommended_fix": "Immediately remove the hardcoded AWS Access Key from the repository. Invalidate and rotate the exposed key in your AWS console. Configure the application to retrieve AWS credentials securely at runtime, using environment variables, AWS IAM roles, or a dedicated secrets management service (e.g., AWS Secrets Manager, HashiCorp Vault).", "safe_for_ai_copy": "Remediate exposed AWS Access Key (aws_access_key) in vulnerable_app.py:8. Issue: Hardcoded credential.", "references": ["https://cwe.mitre.org/data/definitions/798.html"], "metadata": {"confidence": "MEDIUM", "cwe": 798, "fix_versions": [], "aliases": []}, "_index": 13}, {"id": "c3bb11e916", "title": "High Entropy Base64 String Detected", "severity": "HIGH", "category": "exposed_secret", "tool": "detect-secrets", "rule_id": "base64_high_entropy_string", "rule_name": "Base64 High Entropy String", "location": {"file": "vulnerable_app.py", "line": 9}, "summary": "A high-entropy Base64 encoded string was identified in the source code, which often indicates the presence of an obfuscated secret, such as an API key or cryptographic material.", "risk": "If this Base64 string decodes to a valid secret (e.g., an API key, password, or encryption key), an attacker could decode and use it for unauthorized access to systems or data. This exposes sensitive assets to compromise.", "recommended_fix": "Remove the identified high-entropy Base64 string from the repository. If it represents a valid secret, rotate the corresponding credential and store it securely in a dedicated secrets management solution (e.g., environment variables, a secrets manager, or a CI/CD secret store) at runtime, rather than embedding it in code.", "safe_for_ai_copy": "Resolve base64_high_entropy_string in vulnerable_app.py:9. Issue: Potentially hardcoded obfuscated secret.", "references": ["https://cwe.mitre.org/data/definitions/798.html"], "metadata": {"confidence": "MEDIUM", "cwe": 798, "fix_versions": [], "aliases": []}, "_index": 14}, {"id": "f929a7fe7c", "title": "Hardcoded 'Secret Keyword' Detected", "severity": "HIGH", "category": "exposed_secret", "tool": "detect-secrets", "rule_id": "secret_keyword", "rule_name": "Secret Keyword", "location": {"file": "vulnerable_app.py", "line": 9}, "summary": "A string containing a 'secret' keyword or a value matching known secret patterns was found hardcoded in the source code. This often indicates the presence of a password, API key, or sensitive token.", "risk": "If the detected string is a legitimate secret, its exposure in the repository allows unauthorized parties to discover and use it. This can lead to account takeovers, data breaches, or unauthorized access to sensitive systems.", "recommended_fix": "Remove the hardcoded secret keyword and its associated value from the repository. If this represents an active credential, invalidate and rotate it immediately. Implement a secure method for secret management, such as environment variables, a dedicated secrets manager, or CI/CD secrets, to inject credentials at runtime without committing them to version control.", "safe_for_ai_copy": "Address secret_keyword finding in vulnerable_app.py:9. Issue: Hardcoded sensitive information.", "references": ["https://cwe.mitre.org/data/definitions/798.html"], "metadata": {"confidence": "MEDIUM", "cwe": 798, "fix_versions": [], "aliases": []}, "_index": 15}, {"id": "f2bb67f08e", "title": "Hardcoded 'Secret Keyword' Detected", "severity": "HIGH", "category": "exposed_secret", "tool": "detect-secrets", "rule_id": "secret_keyword", "rule_name": "Secret Keyword", "location": {"file": "vulnerable_app.py", "line": 10}, "summary": "A string containing a 'secret' keyword or a value matching known secret patterns was found hardcoded in the source code. This often indicates the presence of a password, API key, or sensitive token.", "risk": "If the detected string is a legitimate secret, its exposure in the repository allows unauthorized parties to discover and use it. This can lead to account takeovers, data breaches, or unauthorized access to sensitive systems.", "recommended_fix": "Remove the hardcoded secret keyword and its associated value from the repository. If this represents an active credential, invalidate and rotate it immediately. Implement a secure method for secret management, such as environment variables, a dedicated secrets manager, or CI/CD secrets, to inject credentials at runtime without committing them to version control.", "safe_for_ai_copy": "Address secret_keyword finding in vulnerable_app.py:10. Issue: Hardcoded sensitive information.", "references": ["https://cwe.mitre.org/data/definitions/798.html"], "metadata": {"confidence": "MEDIUM", "cwe": 798, "fix_versions": [], "aliases": []}, "_index": 16}, {"id": "71a1cf2775", "title": "Potential SQL injection vulnerability", "severity": "MEDIUM", "category": "code_vulnerability", "tool": "bandit", "rule_id": "B608", "rule_name": "hardcoded_sql_expressions", "location": {"file": "vulnerable_app.py", "line": 25}, "summary": "Database queries constructed with string concatenation may lead to SQL injection.", "risk": "Attackers can manipulate input to execute arbitrary SQL commands, resulting in unauthorized data access or deletion.", "recommended_fix": "Use parameterized queries (prepared statements) provided by the database driver to separate query structure from user input.", "safe_for_ai_copy": "Implement parameterized queries at vulnerable_app.py:25 to sanitize input and prevent SQL injection attacks.", "references": ["https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html"], "metadata": {"confidence": "LOW", "cwe": 89, "fix_versions": [], "aliases": []}, "_index": 5}, {"id": "238cbaab12", "title": "Unsafe YAML deserialization", "severity": "MEDIUM", "category": "code_vulnerability", "tool": "bandit", "rule_id": "B506", "rule_name": "yaml_load", "location": {"file": "vulnerable_app.py", "line": 32}, "summary": "The application uses yaml.load(), which can instantiate arbitrary Python objects, leading to RCE.", "risk": "A malicious payload can be crafted to execute system commands during the deserialization process.", "recommended_fix": "Use the yaml.safe_load() function to restrict deserialization to simple, native data types.", "safe_for_ai_copy": "Switch to yaml.safe_load() at vulnerable_app.py:32 to safely deserialize user-provided YAML inputs.", "references": ["https://bandit.readthedocs.io/en/1.9.4/plugins/b506_yaml_load.html"], "metadata": {"confidence": "HIGH", "cwe": 20, "fix_versions": [], "aliases": []}, "_index": 6}, {"id": "c1b3bfc811", "title": "Insecure use of eval() function", "severity": "MEDIUM", "category": "code_vulnerability", "tool": "bandit", "rule_id": "B307", "rule_name": "blacklist", "location": {"file": "vulnerable_app.py", "line": 37}, "summary": "Use of eval() allows for arbitrary code execution based on input strings.", "risk": "If an attacker can control the input to eval(), they can execute arbitrary Python commands on the system.", "recommended_fix": "Use ast.literal_eval() to parse only safe, literal Python data structures, or avoid evaluation entirely.", "safe_for_ai_copy": "Replace the dangerous eval() call in vulnerable_app.py:37 with ast.literal_eval() or a structured data parser.", "references": ["https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b307-eval"], "metadata": {"confidence": "HIGH", "cwe": 78, "fix_versions": [], "aliases": []}, "_index": 7}, {"id": "b9d471253c", "title": "Potential Server-Side Request Forgery (SSRF) in urlopen", "severity": "MEDIUM", "category": "code_vulnerability", "tool": "bandit", "rule_id": "B310", "rule_name": "blacklist", "location": {"file": "vulnerable_app.py", "line": 42}, "summary": "The application makes network requests to user-supplied URLs without restricting the protocol scheme.", "risk": "An attacker might use the 'file://' or other local protocols to access sensitive files on the server or scan internal network services.", "recommended_fix": "Validate that the URL uses an expected protocol (e.g., http/https) and verify the hostname against a whitelist.", "safe_for_ai_copy": "Apply protocol validation to the URL request at vulnerable_app.py:42 to prevent SSRF vulnerabilities.", "references": ["https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b310-urllib-urlopen"], "metadata": {"confidence": "HIGH", "cwe": 22, "fix_versions": [], "aliases": []}, "_index": 8}, {"id": "dbebe34226", "title": "Binding application to all network interfaces", "severity": "MEDIUM", "category": "code_vulnerability", "tool": "bandit", "rule_id": "B104", "rule_name": "hardcoded_bind_all_interfaces", "location": {"file": "vulnerable_app.py", "line": 49}, "summary": "Binding a service to 0.0.0.0 makes the application accessible on all network interfaces, including public ones.", "risk": "The application may be exposed to the public internet unexpectedly if intended only for internal/local communication.", "recommended_fix": "Bind the application specifically to 127.0.0.1 or a dedicated local network interface if external access is not required.", "safe_for_ai_copy": "Update the host binding configuration at vulnerable_app.py:49 to restrict access to local network interfaces only.", "references": ["https://bandit.readthedocs.io/en/1.9.4/plugins/b104_hardcoded_bind_all_interfaces.html"], "metadata": {"confidence": "MEDIUM", "cwe": 605, "fix_versions": [], "aliases": []}, "_index": 10}, {"id": "ca4cf84a80", "title": "Unsafe subprocess module usage", "severity": "LOW", "category": "code_vulnerability", "tool": "bandit", "rule_id": "B404", "rule_name": "blacklist", "location": {"file": "vulnerable_app.py", "line": 2}, "summary": "Importing the 'subprocess' module can be dangerous if the underlying commands are constructed using untrusted input.", "risk": "If user-supplied data influences the commands executed by the subprocess module, it can lead to command injection.", "recommended_fix": "Evaluate if the subprocess module is necessary. If used, ensure input is sanitized and arguments are passed as a list rather than a shell string.", "safe_for_ai_copy": "Refactor the import of 'subprocess' in vulnerable_app.py:2 to ensure that any execution of system processes is done using secure practices and hardened input handling.", "references": ["https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b404-import-subprocess"], "metadata": {"confidence": "HIGH", "cwe": 78, "fix_versions": [], "aliases": []}, "_index": 0}, {"id": "284eefd8b7", "title": "Hardcoded password string found", "severity": "LOW", "category": "code_vulnerability", "tool": "bandit", "rule_id": "B105", "rule_name": "hardcoded_password_string", "location": {"file": "vulnerable_app.py", "line": 9}, "summary": "A literal string appears to contain a hardcoded password or credential.", "risk": "Hardcoded credentials stored in source code are easily accessible via version control history, leading to unauthorized access.", "recommended_fix": "Remove the hardcoded secret from the source code and utilize environment variables or a secure secret management service.", "safe_for_ai_copy": "Remove hardcoded credentials found at vulnerable_app.py:9 and migrate them to an external secrets vault or configuration file.", "references": ["https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html"], "metadata": {"confidence": "MEDIUM", "cwe": 259, "fix_versions": [], "aliases": []}, "_index": 1}, {"id": "71cad1ee07", "title": "Hardcoded password string found", "severity": "LOW", "category": "code_vulnerability", "tool": "bandit", "rule_id": "B105", "rule_name": "hardcoded_password_string", "location": {"file": "vulnerable_app.py", "line": 10}, "summary": "A potential password literal was detected in the code.", "risk": "Storing secrets in plain text within the codebase poses a significant risk of exposure to unauthorized parties.", "recommended_fix": "Replace the hardcoded value with a reference to an environment variable or a managed secrets provider (e.g., AWS Secrets Manager, Vault).", "safe_for_ai_copy": "Eliminate the hardcoded password at vulnerable_app.py:10 by implementing an secure environment variable retrieval pattern.", "references": ["https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html"], "metadata": {"confidence": "MEDIUM", "cwe": 259, "fix_versions": [], "aliases": []}, "_index": 2}, {"id": "819a04399b", "title": "Unnecessary use of shell process execution", "severity": "LOW", "category": "code_vulnerability", "tool": "bandit", "rule_id": "B605", "rule_name": "start_process_with_a_shell", "location": {"file": "vulnerable_app.py", "line": 53}, "summary": "Spawning a process through the system shell is unnecessary and potentially risky.", "risk": "While currently appearing safe, using a shell increases the attack surface for command injection if inputs change in the future.", "recommended_fix": "Execute the command directly without invoking the system shell (e.g., using subprocess.run with shell=False).", "safe_for_ai_copy": "Refactor the process execution at vulnerable_app.py:53 to bypass the system shell, which improves overall security posture.", "references": ["https://bandit.readthedocs.io/en/1.9.4/plugins/b605_start_process_with_a_shell.html"], "metadata": {"confidence": "HIGH", "cwe": 78, "fix_versions": [], "aliases": []}, "_index": 11}, {"id": "651ad523d7", "title": "Potential Command Injection via Partial Executable Path", "severity": "LOW", "category": "code_vulnerability", "tool": "bandit", "rule_id": "B607", "rule_name": "start_process_with_partial_path", "location": {"file": "vulnerable_app.py", "line": 53}, "summary": "The application starts an external process using a partial or relative path to the executable, which can lead to unexpected command execution.", "risk": "If the application's environment variables (e.g., PATH on Linux/macOS, or current directory search order on Windows) are manipulated, an attacker could inject malicious executables that get run instead of the intended program. This can lead to arbitrary code execution, privilege escalation, or other system compromise.", "recommended_fix": "Always specify the full, absolute path to executables when starting external processes. Alternatively, use platform-specific mechanisms to securely locate executables, ensuring that the search path is not user-controlled or easily manipulated.", "safe_for_ai_copy": "Address B607: Prevent command injection by specifying full executable paths in vulnerable_app.py:53.", "references": ["https://bandit.readthedocs.io/en/1.9.4/plugins/b607_start_process_with_partial_path.html"], "metadata": {"confidence": "HIGH", "cwe": 78, "fix_versions": [], "aliases": []}, "_index": 12}]</script>
+  <script id="findings-data" type="application/json">[{"id": "4973026931", "title": "Subprocess Call with `shell=True`", "severity": "HIGH", "category": "code_vulnerability", "tool": "bandit", "rule_id": "B602", "rule_name": "subprocess_popen_with_shell_equals_true", "location": {"file": "vulnerable_app.py", "line": 15}, "summary": "A `subprocess.Popen` call uses `shell=True`, which can introduce command injection vulnerabilities if user input is incorporated into the command string.", "risk": "When `shell=True` is used, the command string is processed by the shell. If an attacker can control any part of this string, they can inject arbitrary shell commands, leading to arbitrary code execution, data exfiltration, or denial of service.", "recommended_fix": "Refactor the `subprocess` call to avoid `shell=True`. Instead, pass the command and its arguments as a list to `subprocess.Popen`. Ensure all arguments derived from user input are properly sanitized and validated.", "safe_for_ai_copy": "Fix B602: Address `subprocess.Popen` with `shell=True` in `vulnerable_app.py` at line 15. Rewrite the call to pass arguments as a list to prevent command injection.", "references": ["https://bandit.readthedocs.io/en/1.9.4/plugins/b602_subprocess_popen_with_shell_equals_true.html"], "metadata": {"confidence": "HIGH", "cwe": 78, "fix_versions": [], "aliases": []}, "_index": 3}, {"id": "573ea0d887", "title": "Use of Weak Hashing Algorithm (MD5)", "severity": "HIGH", "category": "code_vulnerability", "tool": "bandit", "rule_id": "B324", "rule_name": "hashlib", "location": {"file": "vulnerable_app.py", "line": 20}, "summary": "The application uses the MD5 hashing algorithm for security-sensitive operations, which is known to be cryptographically weak.", "risk": "MD5 is susceptible to collision attacks, where two different inputs produce the same hash. This weakness can be exploited by attackers to forge digital signatures, tamper with data integrity checks, or bypass authentication mechanisms.", "recommended_fix": "Replace MD5 with a cryptographically stronger hashing algorithm, such as SHA-256 or SHA-3 (e.g., `hashlib.sha256`). If hashing passwords, use a dedicated password hashing function like bcrypt or scrypt.", "safe_for_ai_copy": "Fix B324: Replace weak MD5 hash with a stronger algorithm (e.g., SHA-256) in `vulnerable_app.py` at line 20 for security-sensitive operations.", "references": ["https://bandit.readthedocs.io/en/1.9.4/plugins/b324_hashlib.html"], "metadata": {"confidence": "HIGH", "cwe": 327, "fix_versions": [], "aliases": []}, "_index": 4}, {"id": "e04dc63317", "title": "Flask Debug Mode Enabled in Production", "severity": "HIGH", "category": "code_vulnerability", "tool": "bandit", "rule_id": "B201", "rule_name": "flask_debug_true", "location": {"file": "vulnerable_app.py", "line": 49}, "summary": "The Flask application is configured with `debug=True`, which exposes the Werkzeug debugger. This mode is intended for development and should never be used in production environments.", "risk": "Enabling debug mode in a production Flask application provides an attacker with direct access to the Werkzeug debugger. This debugger can execute arbitrary Python code on the server, leading to complete system compromise, data exfiltration, and unauthorized access.", "recommended_fix": "Ensure `debug=False` when deploying Flask applications to production. Debug mode should only be used during development, and proper error logging should be configured for production environments.", "safe_for_ai_copy": "Fix B201: Disable Flask debug mode (`debug=False`) in `vulnerable_app.py` at line 49 for production environments to prevent arbitrary code execution via the Werkzeug debugger.", "references": ["https://bandit.readthedocs.io/en/1.9.4/plugins/b201_flask_debug_true.html"], "metadata": {"confidence": "MEDIUM", "cwe": 94, "fix_versions": [], "aliases": []}, "_index": 9}, {"id": "5430fe38ac", "title": "Exposed AWS Access Key in Source Code", "severity": "HIGH", "category": "exposed_secret", "tool": "detect-secrets", "rule_id": "aws_access_key", "rule_name": "AWS Access Key", "location": {"file": "vulnerable_app.py", "line": 8}, "summary": "An AWS Access Key ID, which grants programmatic access to AWS resources, has been detected directly embedded in the source code.", "risk": "If this AWS Access Key is valid and active, an attacker could use it to gain unauthorized access to your AWS account and its associated resources. This could lead to data breaches, unauthorized resource creation/deletion, service disruption, and significant financial costs. This is a severe credential exposure vulnerability (CWE-798).", "recommended_fix": "Immediately revoke or rotate the exposed AWS Access Key. Remove the hardcoded key from the repository's history (e.g., using `git filter-repo` or `git BFG`). Configure your application to retrieve AWS credentials securely at runtime, preferably from an AWS IAM Role, environment variables, or a dedicated secret management service like AWS Secrets Manager or HashiCorp Vault.", "safe_for_ai_copy": "Vulnerability: Exposed AWS Access Key. Severity: HIGH. File: vulnerable_app.py:8. Recommendation: Rotate and remove the hardcoded key, use a secret manager (CWE-798).", "references": ["https://cwe.mitre.org/data/definitions/798.html"], "metadata": {"confidence": "MEDIUM", "cwe": 798, "fix_versions": [], "aliases": []}, "_index": 13}, {"id": "c3bb11e916", "title": "High Entropy Base64 String Detected", "severity": "HIGH", "category": "exposed_secret", "tool": "detect-secrets", "rule_id": "base64_high_entropy_string", "rule_name": "Base64 High Entropy String", "location": {"file": "vulnerable_app.py", "line": 9}, "summary": "A Base64 encoded string with high entropy has been identified, which is indicative of a potentially encoded secret or key being hardcoded.", "risk": "High-entropy Base64 strings often represent cryptographic keys, API tokens, or other sensitive credentials. If this string decodes to a valid secret, an attacker could use it for unauthorized access to systems or data. This constitutes a severe credential exposure vulnerability (CWE-798).", "recommended_fix": "Confirm if the detected string is indeed a secret. If so, immediately revoke or rotate the secret. Remove the hardcoded string from the repository's history. Implement a secure method for secret management, such as environment variables, a dedicated secret management service (e.g., AWS Secrets Manager, HashiCorp Vault), or secure CI/CD secrets.", "safe_for_ai_copy": "Vulnerability: Exposed High Entropy Base64 String (potential secret). Severity: HIGH. File: vulnerable_app.py:9. Recommendation: Verify, then revoke/rotate and secure the secret (CWE-798).", "references": ["https://cwe.mitre.org/data/definitions/798.html"], "metadata": {"confidence": "MEDIUM", "cwe": 798, "fix_versions": [], "aliases": []}, "_index": 14}, {"id": "f929a7fe7c", "title": "Hardcoded 'Secret Keyword' Detected", "severity": "HIGH", "category": "exposed_secret", "tool": "detect-secrets", "rule_id": "secret_keyword", "rule_name": "Secret Keyword", "location": {"file": "vulnerable_app.py", "line": 9}, "summary": "A string containing a common 'secret keyword' (e.g., 'password', 'API_KEY') has been identified, suggesting a sensitive credential might be hardcoded.", "risk": "Hardcoding strings containing secret keywords often indicates the presence of sensitive credentials like passwords, API keys, or tokens. If these are active and valid, an attacker could exploit them for unauthorized access, data exfiltration, or control over resources. This is a critical credential exposure vulnerability (CWE-798).", "recommended_fix": "Verify if the identified keyword is indeed part of an active secret. If so, immediately revoke or rotate the secret. Remove the hardcoded string from the repository's history. Migrate to a secure secret management solution, such as environment variables, a dedicated secret management service (e.g., HashiCorp Vault, Azure Key Vault), or secure CI/CD secret injection.", "safe_for_ai_copy": "Vulnerability: Hardcoded secret keyword (potential credential). Severity: HIGH. File: vulnerable_app.py:9. Recommendation: Verify, then revoke/rotate and secure the secret via a manager (CWE-798).", "references": ["https://cwe.mitre.org/data/definitions/798.html"], "metadata": {"confidence": "MEDIUM", "cwe": 798, "fix_versions": [], "aliases": []}, "_index": 15}, {"id": "f2bb67f08e", "title": "Hardcoded 'Secret Keyword' Detected", "severity": "HIGH", "category": "exposed_secret", "tool": "detect-secrets", "rule_id": "secret_keyword", "rule_name": "Secret Keyword", "location": {"file": "vulnerable_app.py", "line": 10}, "summary": "Another instance of a string containing a common 'secret keyword' has been identified, indicating a potential hardcoded sensitive credential.", "risk": "Similar to the previous finding, hardcoded strings with secret keywords represent a high risk of exposing sensitive credentials (e.g., API keys, database passwords). If exploited, an attacker could gain unauthorized access to critical systems or data, leading to severe security breaches. This is a critical credential exposure vulnerability (CWE-798).", "recommended_fix": "Confirm if this detected keyword is part of an active secret. If confirmed, revoke or rotate the secret immediately. Erase the hardcoded string from the repository's history. Implement a robust secret management strategy, utilizing environment variables or a dedicated secret management service (e.g., Google Secret Manager, CyberArk) for all sensitive data.", "safe_for_ai_copy": "Vulnerability: Hardcoded secret keyword (potential credential). Severity: HIGH. File: vulnerable_app.py:10. Recommendation: Verify, then revoke/rotate and secure the secret via a manager (CWE-798).", "references": ["https://cwe.mitre.org/data/definitions/798.html"], "metadata": {"confidence": "MEDIUM", "cwe": 798, "fix_versions": [], "aliases": []}, "_index": 16}, {"id": "71a1cf2775", "title": "Possible SQL Injection via String Concatenation", "severity": "MEDIUM", "category": "code_vulnerability", "tool": "bandit", "rule_id": "B608", "rule_name": "hardcoded_sql_expressions", "location": {"file": "vulnerable_app.py", "line": 25}, "summary": "SQL queries are being constructed using string concatenation, which can lead to SQL injection vulnerabilities if user-supplied input is not properly sanitized or parameterized.", "risk": "An attacker could manipulate user input to inject malicious SQL code into the query, potentially gaining unauthorized access to the database, altering or deleting data, or escalating privileges.", "recommended_fix": "Always use parameterized queries (prepared statements) or an ORM (Object-Relational Mapper) when constructing SQL queries, especially when incorporating user input. This ensures that input data is treated as values and not executable SQL code.", "safe_for_ai_copy": "Fix B608: Prevent SQL injection in `vulnerable_app.py` at line 25 by using parameterized queries or an ORM instead of string concatenation for SQL statements.", "references": ["https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html"], "metadata": {"confidence": "LOW", "cwe": 89, "fix_versions": [], "aliases": []}, "_index": 5}, {"id": "238cbaab12", "title": "Unsafe YAML Deserialization", "severity": "MEDIUM", "category": "code_vulnerability", "tool": "bandit", "rule_id": "B506", "rule_name": "yaml_load", "location": {"file": "vulnerable_app.py", "line": 32}, "summary": "The `yaml.load()` function is used without specifying a safe loader, which can lead to arbitrary code execution if parsing untrusted YAML data.", "risk": "When `yaml.load()` is used with untrusted input, an attacker can craft a malicious YAML document to instantiate arbitrary Python objects. This can lead to arbitrary code execution, denial of service, or other severe system compromises.", "recommended_fix": "Replace `yaml.load()` with `yaml.safe_load()` for parsing YAML documents from untrusted sources. `safe_load` limits the types of Python objects that can be constructed, mitigating the risk of arbitrary code execution.", "safe_for_ai_copy": "Fix B506: Replace `yaml.load()` with `yaml.safe_load()` in `vulnerable_app.py` at line 32 to prevent unsafe deserialization and arbitrary code execution.", "references": ["https://bandit.readthedocs.io/en/1.9.4/plugins/b506_yaml_load.html"], "metadata": {"confidence": "HIGH", "cwe": 20, "fix_versions": [], "aliases": []}, "_index": 6}, {"id": "c1b3bfc811", "title": "Unsafe Use of `eval()` Function", "severity": "MEDIUM", "category": "code_vulnerability", "tool": "bandit", "rule_id": "B307", "rule_name": "blacklist", "location": {"file": "vulnerable_app.py", "line": 37}, "summary": "The `eval()` function is used, which can execute arbitrary code if it processes untrusted input.", "risk": "If `eval()` is used with input that an attacker can control, they can inject and execute arbitrary Python code. This can lead to full system compromise, data exfiltration, or denial of service.", "recommended_fix": "Avoid using `eval()` with untrusted or user-supplied input. If you need to evaluate literal Python expressions, use `ast.literal_eval()` instead, which safely evaluates expressions containing only Python literals (strings, numbers, tuples, lists, dicts, booleans, and None).", "safe_for_ai_copy": "Fix B307: Replace `eval()` with `ast.literal_eval()` or an alternative safe parsing method in `vulnerable_app.py` at line 37 to prevent arbitrary code execution.", "references": ["https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b307-eval"], "metadata": {"confidence": "HIGH", "cwe": 78, "fix_versions": [], "aliases": []}, "_index": 7}, {"id": "b9d471253c", "title": "Unrestricted URL Access with `urllib.urlopen`", "severity": "MEDIUM", "category": "code_vulnerability", "tool": "bandit", "rule_id": "B310", "rule_name": "blacklist", "location": {"file": "vulnerable_app.py", "line": 42}, "summary": "The `urllib.urlopen()` function is used, which can allow access to local files (`file://` scheme) or other potentially sensitive resources if an attacker controls the URL input.", "risk": "If an attacker can provide a malicious URL, they might exploit this to read arbitrary local files (e.g., `/etc/passwd`), initiate server-side request forgery (SSRF) attacks, or access internal network resources, potentially leading to information disclosure or system compromise.", "recommended_fix": "Before opening a URL from an untrusted source, validate and sanitize the URL scheme to only permit expected protocols like `http://` or `https://`. Consider using a safer library or stricter input validation to prevent access to unintended schemes (e.g., `file://`).", "safe_for_ai_copy": "Fix B310: Validate URL schemes for `urllib.urlopen` in `vulnerable_app.py` at line 42 to prevent access to unintended local files or internal resources (SSRF).", "references": ["https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b310-urllib-urlopen"], "metadata": {"confidence": "HIGH", "cwe": 22, "fix_versions": [], "aliases": []}, "_index": 8}, {"id": "dbebe34226", "title": "Binding to All Network Interfaces", "severity": "MEDIUM", "category": "code_vulnerability", "tool": "bandit", "rule_id": "B104", "rule_name": "hardcoded_bind_all_interfaces", "location": {"file": "vulnerable_app.py", "line": 49}, "summary": "The application is configured to bind to all available network interfaces (e.g., `0.0.0.0`), making it accessible from any network segment.", "risk": "Binding to all interfaces can expose services that are not intended to be publicly accessible. If there are any vulnerabilities in the service, they could be exploited from external networks, increasing the attack surface and potential for compromise.", "recommended_fix": "Bind the application to specific, trusted network interfaces or `127.0.0.1` (localhost) if it's only intended for local access. Avoid binding to `0.0.0.0` unless explicitly required and secured by a firewall.", "safe_for_ai_copy": "Fix B104: Restrict network interface binding in `vulnerable_app.py` at line 49 to specific, trusted IPs instead of `0.0.0.0` to reduce exposure.", "references": ["https://bandit.readthedocs.io/en/1.9.4/plugins/b104_hardcoded_bind_all_interfaces.html"], "metadata": {"confidence": "MEDIUM", "cwe": 605, "fix_versions": [], "aliases": []}, "_index": 10}, {"id": "ca4cf84a80", "title": "Insecure Use of subprocess Module", "severity": "LOW", "category": "code_vulnerability", "tool": "bandit", "rule_id": "B404", "rule_name": "blacklist", "location": {"file": "vulnerable_app.py", "line": 2}, "summary": "The `subprocess` module, when used with `shell=True` or when arbitrary commands are executed, can introduce command injection vulnerabilities.", "risk": "If external input can influence the commands executed via `subprocess`, an attacker could inject malicious commands, leading to arbitrary code execution or system compromise.", "recommended_fix": "Avoid using `subprocess.call`, `subprocess.run`, `subprocess.Popen` with `shell=True`. Instead, pass a list of arguments directly to the command to prevent shell injection. Ensure all inputs are properly sanitized.", "safe_for_ai_copy": "Fix B404: Insecure use of subprocess module in `vulnerable_app.py` at line 2. Ensure `subprocess` calls do not allow command injection by avoiding `shell=True` and sanitizing inputs.", "references": ["https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b404-import-subprocess"], "metadata": {"confidence": "HIGH", "cwe": 78, "fix_versions": [], "aliases": []}, "_index": 0}, {"id": "284eefd8b7", "title": "Hardcoded Password String", "severity": "LOW", "category": "code_vulnerability", "tool": "bandit", "rule_id": "B105", "rule_name": "hardcoded_password_string", "location": {"file": "vulnerable_app.py", "line": 9}, "summary": "A password or sensitive credential appears to be hardcoded directly within the source code.", "risk": "Hardcoded credentials can be easily discovered by attackers, potentially leading to unauthorized access to systems or data if the code repository or compiled application is compromised.", "recommended_fix": "Remove hardcoded passwords and other sensitive credentials from the codebase. Store them securely using environment variables, a secrets management service (e.g., HashiCorp Vault, AWS Secrets Manager), or a configuration management system.", "safe_for_ai_copy": "Fix B105: Remove hardcoded password from `vulnerable_app.py` at line 9. Use secure environment variables or a secrets management system instead.", "references": ["https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html"], "metadata": {"confidence": "MEDIUM", "cwe": 259, "fix_versions": [], "aliases": []}, "_index": 1}, {"id": "71cad1ee07", "title": "Hardcoded Password String", "severity": "LOW", "category": "code_vulnerability", "tool": "bandit", "rule_id": "B105", "rule_name": "hardcoded_password_string", "location": {"file": "vulnerable_app.py", "line": 10}, "summary": "A password or sensitive credential appears to be hardcoded directly within the source code.", "risk": "Hardcoded credentials can be easily discovered by attackers, potentially leading to unauthorized access to systems or data if the code repository or compiled application is compromised.", "recommended_fix": "Remove hardcoded passwords and other sensitive credentials from the codebase. Store them securely using environment variables, a secrets management service (e.g., HashiCorp Vault, AWS Secrets Manager), or a configuration management system.", "safe_for_ai_copy": "Fix B105: Remove hardcoded password from `vulnerable_app.py` at line 10. Use secure environment variables or a secrets management system instead.", "references": ["https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html"], "metadata": {"confidence": "MEDIUM", "cwe": 259, "fix_versions": [], "aliases": []}, "_index": 2}, {"id": "819a04399b", "title": "Potentially Unsafe Process Start with Shell", "severity": "LOW", "category": "code_vulnerability", "tool": "bandit", "rule_id": "B605", "rule_name": "start_process_with_a_shell", "location": {"file": "vulnerable_app.py", "line": 53}, "summary": "A process is being started using a shell, which, while seemingly safe in this context, can introduce vulnerabilities if external input is ever incorporated or if the shell environment changes.", "risk": "Although `shell=True` might appear safe when the command is static, future modifications or unforeseen circumstances could introduce user input. This opens a potential pathway for command injection, leading to arbitrary code execution.", "recommended_fix": "Always prefer executing commands directly by passing a list of arguments to `subprocess.run` or `subprocess.Popen` without `shell=True`. This avoids the parsing ambiguities and potential injection vectors introduced by the shell.", "safe_for_ai_copy": "Fix B605: Refactor process start in `vulnerable_app.py` at line 53 to avoid using a shell (e.g., `shell=True`) to prevent potential command injection vulnerabilities.", "references": ["https://bandit.readthedocs.io/en/1.9.4/plugins/b605_start_process_with_a_shell.html"], "metadata": {"confidence": "HIGH", "cwe": 78, "fix_versions": [], "aliases": []}, "_index": 11}, {"id": "651ad523d7", "title": "Unsafe Process Execution with Partial Path", "severity": "LOW", "category": "code_vulnerability", "tool": "bandit", "rule_id": "B607", "rule_name": "start_process_with_partial_path", "location": {"file": "vulnerable_app.py", "line": 53}, "summary": "The application initiates a new process using an executable path that is not fully qualified, which can lead to unintended program execution.", "risk": "Using partial executable paths can lead to a command injection vulnerability (CWE-78), where a malicious actor could manipulate the PATH environment variable to execute an arbitrary program instead of the intended one, potentially leading to privilege escalation or system compromise. This risk is elevated if the path or command is influenced by user input.", "recommended_fix": "Always use a fully qualified (absolute) path for executables when starting new processes. Alternatively, ensure that the PATH environment variable is securely controlled and sanitized, especially when dealing with untrusted input. Consult the `subprocess` module documentation for best practices regarding secure process execution.", "safe_for_ai_copy": "Vulnerability: Unsafe process execution. Severity: LOW. File: vulnerable_app.py:53. Recommendation: Use a fully qualified path for executables to prevent command injection (CWE-78).", "references": ["https://bandit.readthedocs.io/en/1.9.4/plugins/b607_start_process_with_partial_path.html"], "metadata": {"confidence": "HIGH", "cwe": 78, "fix_versions": [], "aliases": []}, "_index": 12}]</script>
   <script>
     const findings = JSON.parse(document.getElementById('findings-data').textContent);
+    const findingEls = Array.from(document.querySelectorAll('.finding'));
+
     function filterFindings() {
       const q = document.getElementById('q').value.toLowerCase();
       const sev = document.getElementById('sev').value;
-      document.querySelectorAll('.finding').forEach((el) => {
+      let visible = 0;
+      findingEls.forEach((el) => {
         const data = findings[Number(el.dataset.index)];
         const blob = JSON.stringify(data).toLowerCase();
-        el.style.display = (!sev || data.severity === sev) && (!q || blob.includes(q)) ? '' : 'none';
+        const show = (!sev || data.severity === sev) && (!q || blob.includes(q));
+        el.style.display = show ? '' : 'none';
+        if (show) visible++;
       });
+      const countEl = document.getElementById('result-count');
+      if (countEl) {
+        countEl.textContent = findingEls.length
+          ? `Showing ${visible} of ${findingEls.length} finding${findingEls.length === 1 ? '' : 's'}`
+          : '';
+      }
     }
-    function copyText(text) { navigator.clipboard.writeText(text); }
-    function copyAll() { copyText(JSON.stringify(findings, null, 2)); }
+
+    function copyText(text) {
+      navigator.clipboard.writeText(text);
+    }
+
+    function copyAll() {
+      copyText(JSON.stringify(findings, null, 2));
+      const btn = document.getElementById('copy-all-btn');
+      const original = btn.textContent;
+      btn.textContent = 'Copied!';
+      setTimeout(() => { btn.textContent = original; }, 1200);
+    }
+
+    function flashCopied(btn) {
+      const original = btn.textContent;
+      btn.textContent = 'Copied!';
+      btn.classList.add('copied');
+      setTimeout(() => { btn.textContent = original; btn.classList.remove('copied'); }, 1200);
+    }
+
+    // --- theme handling ---
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      const icon = document.getElementById('theme-icon');
+      const label = document.getElementById('theme-label');
+      if (theme === 'dark') {
+        icon.textContent = '☀️';
+        label.textContent = 'Light mode';
+      } else {
+        icon.textContent = '🌙';
+        label.textContent = 'Dark mode';
+      }
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      const next = current === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+      try { localStorage.setItem('audit-report-theme', next); } catch (e) { /* ignore */ }
+    }
+
+    (function initTheme() {
+      let saved = null;
+      try { saved = localStorage.getItem('audit-report-theme'); } catch (e) { /* ignore */ }
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      applyTheme(saved || (prefersDark ? 'dark' : 'light'));
+    })();
+
+    filterFindings();
   </script>
 </body>
 </html>

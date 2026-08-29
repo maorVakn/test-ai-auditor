@@ -15,23 +15,23 @@
 
 | Severity | Tool | Location | Rule | Fix prompt |
 | --- | --- | --- | --- | --- |
-| ! HIGH | `bandit` | `vulnerable_app.py:15` | `B602` | Secure the subprocess call in vulnerable_app.py:15 by setting shell=False and passing arguments as an array instead of a string. |
-| ! HIGH | `bandit` | `vulnerable_app.py:20` | `B324` | Update the hashing function at vulnerable_app.py:20 to use a cryptographically secure algorithm like SHA-256 instead of MD5. |
-| ! HIGH | `bandit` | `vulnerable_app.py:49` | `B201` | Disable debug mode at vulnerable_app.py:49 to secure the application against remote code execution during deployment. |
-| ! HIGH | `detect-secrets` | `vulnerable_app.py:8` | `aws_access_key` | Remediate exposed AWS Access Key (aws_access_key) in vulnerable_app.py:8. Issue: Hardcoded credential. |
-| ! HIGH | `detect-secrets` | `vulnerable_app.py:9` | `base64_high_entropy_string` | Resolve base64_high_entropy_string in vulnerable_app.py:9. Issue: Potentially hardcoded obfuscated secret. |
-| ! HIGH | `detect-secrets` | `vulnerable_app.py:9` | `secret_keyword` | Address secret_keyword finding in vulnerable_app.py:9. Issue: Hardcoded sensitive information. |
-| ! HIGH | `detect-secrets` | `vulnerable_app.py:10` | `secret_keyword` | Address secret_keyword finding in vulnerable_app.py:10. Issue: Hardcoded sensitive information. |
-| ^ MEDIUM | `bandit` | `vulnerable_app.py:25` | `B608` | Implement parameterized queries at vulnerable_app.py:25 to sanitize input and prevent SQL injection attacks. |
-| ^ MEDIUM | `bandit` | `vulnerable_app.py:32` | `B506` | Switch to yaml.safe_load() at vulnerable_app.py:32 to safely deserialize user-provided YAML inputs. |
-| ^ MEDIUM | `bandit` | `vulnerable_app.py:37` | `B307` | Replace the dangerous eval() call in vulnerable_app.py:37 with ast.literal_eval() or a structured data parser. |
-| ^ MEDIUM | `bandit` | `vulnerable_app.py:42` | `B310` | Apply protocol validation to the URL request at vulnerable_app.py:42 to prevent SSRF vulnerabilities. |
-| ^ MEDIUM | `bandit` | `vulnerable_app.py:49` | `B104` | Update the host binding configuration at vulnerable_app.py:49 to restrict access to local network interfaces only. |
-| i LOW | `bandit` | `vulnerable_app.py:2` | `B404` | Refactor the import of 'subprocess' in vulnerable_app.py:2 to ensure that any execution of system processes is done using secure practices and hardened input handling. |
-| i LOW | `bandit` | `vulnerable_app.py:9` | `B105` | Remove hardcoded credentials found at vulnerable_app.py:9 and migrate them to an external secrets vault or configuration file. |
-| i LOW | `bandit` | `vulnerable_app.py:10` | `B105` | Eliminate the hardcoded password at vulnerable_app.py:10 by implementing an secure environment variable retrieval pattern. |
-| i LOW | `bandit` | `vulnerable_app.py:53` | `B605` | Refactor the process execution at vulnerable_app.py:53 to bypass the system shell, which improves overall security posture. |
-| i LOW | `bandit` | `vulnerable_app.py:53` | `B607` | Address B607: Prevent command injection by specifying full executable paths in vulnerable_app.py:53. |
+| ! HIGH | `bandit` | `vulnerable_app.py:15` | `B602` | Fix B602: Address `subprocess.Popen` with `shell=True` in `vulnerable_app.py` at line 15. Rewrite the call to pass arguments as a list to prevent command injection. |
+| ! HIGH | `bandit` | `vulnerable_app.py:20` | `B324` | Fix B324: Replace weak MD5 hash with a stronger algorithm (e.g., SHA-256) in `vulnerable_app.py` at line 20 for security-sensitive operations. |
+| ! HIGH | `bandit` | `vulnerable_app.py:49` | `B201` | Fix B201: Disable Flask debug mode (`debug=False`) in `vulnerable_app.py` at line 49 for production environments to prevent arbitrary code execution via the Werkzeug debugger. |
+| ! HIGH | `detect-secrets` | `vulnerable_app.py:8` | `aws_access_key` | Vulnerability: Exposed AWS Access Key. Severity: HIGH. File: vulnerable_app.py:8. Recommendation: Rotate and remove the hardcoded key, use a secret manager (CWE-798). |
+| ! HIGH | `detect-secrets` | `vulnerable_app.py:9` | `base64_high_entropy_string` | Vulnerability: Exposed High Entropy Base64 String (potential secret). Severity: HIGH. File: vulnerable_app.py:9. Recommendation: Verify, then revoke/rotate and secure the secret (CWE-798). |
+| ! HIGH | `detect-secrets` | `vulnerable_app.py:9` | `secret_keyword` | Vulnerability: Hardcoded secret keyword (potential credential). Severity: HIGH. File: vulnerable_app.py:9. Recommendation: Verify, then revoke/rotate and secure the secret via a manager (CWE-798). |
+| ! HIGH | `detect-secrets` | `vulnerable_app.py:10` | `secret_keyword` | Vulnerability: Hardcoded secret keyword (potential credential). Severity: HIGH. File: vulnerable_app.py:10. Recommendation: Verify, then revoke/rotate and secure the secret via a manager (CWE-798). |
+| ^ MEDIUM | `bandit` | `vulnerable_app.py:25` | `B608` | Fix B608: Prevent SQL injection in `vulnerable_app.py` at line 25 by using parameterized queries or an ORM instead of string concatenation for SQL statements. |
+| ^ MEDIUM | `bandit` | `vulnerable_app.py:32` | `B506` | Fix B506: Replace `yaml.load()` with `yaml.safe_load()` in `vulnerable_app.py` at line 32 to prevent unsafe deserialization and arbitrary code execution. |
+| ^ MEDIUM | `bandit` | `vulnerable_app.py:37` | `B307` | Fix B307: Replace `eval()` with `ast.literal_eval()` or an alternative safe parsing method in `vulnerable_app.py` at line 37 to prevent arbitrary code execution. |
+| ^ MEDIUM | `bandit` | `vulnerable_app.py:42` | `B310` | Fix B310: Validate URL schemes for `urllib.urlopen` in `vulnerable_app.py` at line 42 to prevent access to unintended local files or internal resources (SSRF). |
+| ^ MEDIUM | `bandit` | `vulnerable_app.py:49` | `B104` | Fix B104: Restrict network interface binding in `vulnerable_app.py` at line 49 to specific, trusted IPs instead of `0.0.0.0` to reduce exposure. |
+| i LOW | `bandit` | `vulnerable_app.py:2` | `B404` | Fix B404: Insecure use of subprocess module in `vulnerable_app.py` at line 2. Ensure `subprocess` calls do not allow command injection by avoiding `shell=True` and sanitizing inputs. |
+| i LOW | `bandit` | `vulnerable_app.py:9` | `B105` | Fix B105: Remove hardcoded password from `vulnerable_app.py` at line 9. Use secure environment variables or a secrets management system instead. |
+| i LOW | `bandit` | `vulnerable_app.py:10` | `B105` | Fix B105: Remove hardcoded password from `vulnerable_app.py` at line 10. Use secure environment variables or a secrets management system instead. |
+| i LOW | `bandit` | `vulnerable_app.py:53` | `B605` | Fix B605: Refactor process start in `vulnerable_app.py` at line 53 to avoid using a shell (e.g., `shell=True`) to prevent potential command injection vulnerabilities. |
+| i LOW | `bandit` | `vulnerable_app.py:53` | `B607` | Vulnerability: Unsafe process execution. Severity: LOW. File: vulnerable_app.py:53. Recommendation: Use a fully qualified path for executables to prevent command injection (CWE-78). |
 
 
 **AI:** Gemini enrichment completed.
