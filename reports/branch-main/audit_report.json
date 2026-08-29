@@ -3,24 +3,25 @@
   "ai_enriched": true,
   "summary": {
     "scanned_path": ".",
-    "total_findings": 17,
+    "total_findings": 19,
     "severity_counts": {
       "HIGH": 7,
-      "MEDIUM": 5,
+      "MEDIUM": 7,
       "LOW": 5,
       "UNRATED": 0
     },
     "files_scanned": 4,
     "files_skipped_from_cache": 0,
     "tool_timings_seconds": {
-      "bandit": 0.19,
-      "detect-secrets": 0.96
+      "bandit": 0.17,
+      "detect-secrets": 0.45,
+      "semgrep": 2.98
     }
   },
   "findings": [
     {
       "id": "ca4cf84a80",
-      "title": "Insecure Use of subprocess Module",
+      "title": "Insecure Use of Subprocess Module",
       "severity": "LOW",
       "category": "code_vulnerability",
       "tool": "bandit",
@@ -30,10 +31,10 @@
         "file": "vulnerable_app.py",
         "line": 2
       },
-      "summary": "The `subprocess` module, when used with `shell=True` or when arbitrary commands are executed, can introduce command injection vulnerabilities.",
-      "risk": "If external input can influence the commands executed via `subprocess`, an attacker could inject malicious commands, leading to arbitrary code execution or system compromise.",
-      "recommended_fix": "Avoid using `subprocess.call`, `subprocess.run`, `subprocess.Popen` with `shell=True`. Instead, pass a list of arguments directly to the command to prevent shell injection. Ensure all inputs are properly sanitized.",
-      "safe_for_ai_copy": "Fix B404: Insecure use of subprocess module in `vulnerable_app.py` at line 2. Ensure `subprocess` calls do not allow command injection by avoiding `shell=True` and sanitizing inputs.",
+      "summary": "The application imports the `subprocess` module, which, if not used carefully, can lead to command injection vulnerabilities. While the import itself isn't a direct vulnerability, it signals potential risky operations.",
+      "risk": "Importing the `subprocess` module introduces the capability to execute external commands. If user-controlled input is passed to `subprocess` functions without proper sanitization, an attacker could inject malicious commands, leading to arbitrary code execution, data exfiltration, or system compromise (CWE-78).",
+      "recommended_fix": "Carefully review all uses of the `subprocess` module to ensure that user-controlled input is never directly used in command arguments. Prefer using `subprocess.run()` with `shell=False` and passing arguments as a list. Avoid `shell=True` unless absolutely necessary and ensure all inputs are rigorously validated and sanitized.",
+      "safe_for_ai_copy": "Fix security finding B404 in vulnerable_app.py:2. Issue: The `subprocess` module is imported, which can lead to command injection if not handled carefully. Review usage to prevent arbitrary command execution.",
       "references": [
         "https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b404-import-subprocess"
       ],
@@ -47,7 +48,7 @@
     },
     {
       "id": "284eefd8b7",
-      "title": "Hardcoded Password String",
+      "title": "Hardcoded Password in Source Code",
       "severity": "LOW",
       "category": "code_vulnerability",
       "tool": "bandit",
@@ -57,10 +58,10 @@
         "file": "vulnerable_app.py",
         "line": 9
       },
-      "summary": "A password or sensitive credential appears to be hardcoded directly within the source code.",
-      "risk": "Hardcoded credentials can be easily discovered by attackers, potentially leading to unauthorized access to systems or data if the code repository or compiled application is compromised.",
-      "recommended_fix": "Remove hardcoded passwords and other sensitive credentials from the codebase. Store them securely using environment variables, a secrets management service (e.g., HashiCorp Vault, AWS Secrets Manager), or a configuration management system.",
-      "safe_for_ai_copy": "Fix B105: Remove hardcoded password from `vulnerable_app.py` at line 9. Use secure environment variables or a secrets management system instead.",
+      "summary": "A potential hardcoded password or sensitive string was detected in the source code. Storing credentials directly in code can expose them to unauthorized access.",
+      "risk": "Hardcoding sensitive credentials, such as passwords, in the source code poses a significant security risk. If the code is compromised, reverse-engineered, or inadvertently exposed, these credentials can be extracted and used by attackers to gain unauthorized access to systems or data (CWE-259).",
+      "recommended_fix": "Remove the hardcoded password or sensitive string. Store credentials securely using environment variables, a dedicated secrets management service (e.g., AWS Secrets Manager, HashiCorp Vault), or a secure configuration management system. Ensure proper access controls are in place for these external stores.",
+      "safe_for_ai_copy": "Fix security finding B105 in vulnerable_app.py:9. Issue: Hardcoded password detected. Remove sensitive credentials from source code and use a secure secrets management solution.",
       "references": [
         "https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html"
       ],
@@ -74,7 +75,7 @@
     },
     {
       "id": "71cad1ee07",
-      "title": "Hardcoded Password String",
+      "title": "Hardcoded Password in Source Code",
       "severity": "LOW",
       "category": "code_vulnerability",
       "tool": "bandit",
@@ -84,10 +85,10 @@
         "file": "vulnerable_app.py",
         "line": 10
       },
-      "summary": "A password or sensitive credential appears to be hardcoded directly within the source code.",
-      "risk": "Hardcoded credentials can be easily discovered by attackers, potentially leading to unauthorized access to systems or data if the code repository or compiled application is compromised.",
-      "recommended_fix": "Remove hardcoded passwords and other sensitive credentials from the codebase. Store them securely using environment variables, a secrets management service (e.g., HashiCorp Vault, AWS Secrets Manager), or a configuration management system.",
-      "safe_for_ai_copy": "Fix B105: Remove hardcoded password from `vulnerable_app.py` at line 10. Use secure environment variables or a secrets management system instead.",
+      "summary": "Another instance of a potential hardcoded password or sensitive string was detected in the source code. Direct embedding of credentials poses a significant security risk.",
+      "risk": "Hardcoding sensitive credentials, such as passwords, in the source code makes them vulnerable to exposure. Attackers who gain access to the codebase can easily extract these credentials, leading to unauthorized access to systems, services, or data. This violates the principle of least privilege and secure configuration (CWE-259).",
+      "recommended_fix": "Remove the hardcoded password or sensitive string. Implement a secure method for managing credentials, such as using environment variables, a dedicated secrets management system, or secure configuration files that are not committed to version control. Access to these external stores should be strictly controlled.",
+      "safe_for_ai_copy": "Fix security finding B105 in vulnerable_app.py:10. Issue: Hardcoded password detected. Securely manage credentials outside of the source code to prevent exposure.",
       "references": [
         "https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html"
       ],
@@ -101,7 +102,7 @@
     },
     {
       "id": "4973026931",
-      "title": "Subprocess Call with `shell=True`",
+      "title": "Command Injection Vulnerability via `subprocess` with `shell=True`",
       "severity": "HIGH",
       "category": "code_vulnerability",
       "tool": "bandit",
@@ -111,10 +112,10 @@
         "file": "vulnerable_app.py",
         "line": 15
       },
-      "summary": "A `subprocess.Popen` call uses `shell=True`, which can introduce command injection vulnerabilities if user input is incorporated into the command string.",
-      "risk": "When `shell=True` is used, the command string is processed by the shell. If an attacker can control any part of this string, they can inject arbitrary shell commands, leading to arbitrary code execution, data exfiltration, or denial of service.",
-      "recommended_fix": "Refactor the `subprocess` call to avoid `shell=True`. Instead, pass the command and its arguments as a list to `subprocess.Popen`. Ensure all arguments derived from user input are properly sanitized and validated.",
-      "safe_for_ai_copy": "Fix B602: Address `subprocess.Popen` with `shell=True` in `vulnerable_app.py` at line 15. Rewrite the call to pass arguments as a list to prevent command injection.",
+      "summary": "The application uses `subprocess.Popen` with `shell=True`. When `shell=True` is used, the command string is executed directly via the system shell, which is highly dangerous if any part of the command originates from user input.",
+      "risk": "Executing commands with `shell=True` allows the system shell to interpret the command string. If an attacker can inject special characters or commands into any part of the command string (e.g., through user input), they can achieve arbitrary command execution on the host system. This is a severe command injection vulnerability (CWE-78) that can lead to full system compromise.",
+      "recommended_fix": "Avoid using `shell=True` with `subprocess.Popen` or similar functions. Instead, pass the command and its arguments as a list to `subprocess.Popen` (e.g., `['ls', '-l']`). This bypasses the shell and prevents command injection. If shell features are absolutely required, ensure all user-provided input is meticulously validated, sanitized, and escaped before being used in the command string.",
+      "safe_for_ai_copy": "Fix security finding B602 in vulnerable_app.py:15. Issue: `subprocess.Popen` uses `shell=True`, creating a severe command injection risk if user input is involved. Refactor to use a list of arguments and avoid `shell=True`.",
       "references": [
         "https://bandit.readthedocs.io/en/1.9.4/plugins/b602_subprocess_popen_with_shell_equals_true.html"
       ],
@@ -128,7 +129,7 @@
     },
     {
       "id": "573ea0d887",
-      "title": "Use of Weak Hashing Algorithm (MD5)",
+      "title": "Use of Cryptographically Weak MD5 Hash Function",
       "severity": "HIGH",
       "category": "code_vulnerability",
       "tool": "bandit",
@@ -138,10 +139,10 @@
         "file": "vulnerable_app.py",
         "line": 20
       },
-      "summary": "The application uses the MD5 hashing algorithm for security-sensitive operations, which is known to be cryptographically weak.",
-      "risk": "MD5 is susceptible to collision attacks, where two different inputs produce the same hash. This weakness can be exploited by attackers to forge digital signatures, tamper with data integrity checks, or bypass authentication mechanisms.",
-      "recommended_fix": "Replace MD5 with a cryptographically stronger hashing algorithm, such as SHA-256 or SHA-3 (e.g., `hashlib.sha256`). If hashing passwords, use a dedicated password hashing function like bcrypt or scrypt.",
-      "safe_for_ai_copy": "Fix B324: Replace weak MD5 hash with a stronger algorithm (e.g., SHA-256) in `vulnerable_app.py` at line 20 for security-sensitive operations.",
+      "summary": "The application uses the MD5 hash algorithm for a security-sensitive operation. MD5 is known to be cryptographically broken, especially regarding collision resistance, making it unsuitable for security purposes.",
+      "risk": "MD5 is highly vulnerable to collision attacks, where two different inputs can produce the same hash output. This weakness makes it unsuitable for purposes like password hashing, digital signatures, or integrity checking, as an attacker could forge data or passwords with the same hash, leading to authentication bypass, data tampering, or other security breaches (CWE-327).",
+      "recommended_fix": "Replace MD5 with a cryptographically strong hash algorithm. For password storage, use a dedicated password hashing function like bcrypt, scrypt, Argon2, or PBKDF2. For data integrity or other general hashing needs, use SHA-256 or SHA-3. If MD5 is used for non-security purposes, explicitly set `usedforsecurity=False` (if applicable) to acknowledge its weakness.",
+      "safe_for_ai_copy": "Fix security finding B324 in vulnerable_app.py:20. Issue: Weak MD5 hash used for security-sensitive operation. Replace MD5 with a cryptographically strong algorithm (e.g., SHA-256, bcrypt).",
       "references": [
         "https://bandit.readthedocs.io/en/1.9.4/plugins/b324_hashlib.html"
       ],
@@ -155,7 +156,7 @@
     },
     {
       "id": "71a1cf2775",
-      "title": "Possible SQL Injection via String Concatenation",
+      "title": "Potential SQL Injection via String Concatenation in SQL Query",
       "severity": "MEDIUM",
       "category": "code_vulnerability",
       "tool": "bandit",
@@ -165,10 +166,10 @@
         "file": "vulnerable_app.py",
         "line": 25
       },
-      "summary": "SQL queries are being constructed using string concatenation, which can lead to SQL injection vulnerabilities if user-supplied input is not properly sanitized or parameterized.",
-      "risk": "An attacker could manipulate user input to inject malicious SQL code into the query, potentially gaining unauthorized access to the database, altering or deleting data, or escalating privileges.",
-      "recommended_fix": "Always use parameterized queries (prepared statements) or an ORM (Object-Relational Mapper) when constructing SQL queries, especially when incorporating user input. This ensures that input data is treated as values and not executable SQL code.",
-      "safe_for_ai_copy": "Fix B608: Prevent SQL injection in `vulnerable_app.py` at line 25 by using parameterized queries or an ORM instead of string concatenation for SQL statements.",
+      "summary": "The application constructs an SQL query using string concatenation, which can introduce a SQL injection vulnerability if untrusted input is directly incorporated into the query string.",
+      "risk": "When SQL queries are built by concatenating strings that include user-supplied data, an attacker can inject malicious SQL code. This can lead to unauthorized access to sensitive data, data modification or deletion, or even full control over the database system, depending on the privileges of the database user (CWE-89).",
+      "recommended_fix": "Refactor the SQL query to use parameterized queries (also known as prepared statements) provided by your database driver or ORM. This ensures that user input is treated as data and not executable code, effectively preventing SQL injection. Avoid direct string concatenation for constructing SQL queries.",
+      "safe_for_ai_copy": "Fix security finding B608 in vulnerable_app.py:25. Issue: SQL query constructed via string concatenation, risking SQL injection. Implement parameterized queries to prevent this vulnerability.",
       "references": [
         "https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html"
       ],
@@ -182,7 +183,7 @@
     },
     {
       "id": "238cbaab12",
-      "title": "Unsafe YAML Deserialization",
+      "title": "Unsafe Deserialization of YAML Data",
       "severity": "MEDIUM",
       "category": "code_vulnerability",
       "tool": "bandit",
@@ -192,10 +193,10 @@
         "file": "vulnerable_app.py",
         "line": 32
       },
-      "summary": "The `yaml.load()` function is used without specifying a safe loader, which can lead to arbitrary code execution if parsing untrusted YAML data.",
-      "risk": "When `yaml.load()` is used with untrusted input, an attacker can craft a malicious YAML document to instantiate arbitrary Python objects. This can lead to arbitrary code execution, denial of service, or other severe system compromises.",
-      "recommended_fix": "Replace `yaml.load()` with `yaml.safe_load()` for parsing YAML documents from untrusted sources. `safe_load` limits the types of Python objects that can be constructed, mitigating the risk of arbitrary code execution.",
-      "safe_for_ai_copy": "Fix B506: Replace `yaml.load()` with `yaml.safe_load()` in `vulnerable_app.py` at line 32 to prevent unsafe deserialization and arbitrary code execution.",
+      "summary": "The application uses `yaml.load()` without specifying a safe loader, which can lead to arbitrary code execution if deserializing untrusted YAML data. The default `yaml.load()` can construct any Python object.",
+      "risk": "When `yaml.load()` is used with untrusted input, an attacker can craft a malicious YAML payload that, upon deserialization, can instantiate arbitrary Python objects. This allows an attacker to execute arbitrary code, read/write files, or perform other malicious actions on the server where the application is running (CWE-502, CWE-20).",
+      "recommended_fix": "Always use `yaml.safe_load()` instead of `yaml.load()` when processing YAML from untrusted sources. `yaml.safe_load()` restricts the types of objects that can be constructed, preventing the execution of arbitrary code during deserialization. If more advanced features are needed, consider `yaml.full_load()` with careful validation, or a custom loader.",
+      "safe_for_ai_copy": "Fix security finding B506 in vulnerable_app.py:32. Issue: Unsafe `yaml.load()` used, risking arbitrary code execution via deserialization. Replace with `yaml.safe_load()` for secure parsing of untrusted YAML.",
       "references": [
         "https://bandit.readthedocs.io/en/1.9.4/plugins/b506_yaml_load.html"
       ],
@@ -209,7 +210,7 @@
     },
     {
       "id": "c1b3bfc811",
-      "title": "Unsafe Use of `eval()` Function",
+      "title": "Arbitrary Code Execution via `eval()` Function",
       "severity": "MEDIUM",
       "category": "code_vulnerability",
       "tool": "bandit",
@@ -219,10 +220,10 @@
         "file": "vulnerable_app.py",
         "line": 37
       },
-      "summary": "The `eval()` function is used, which can execute arbitrary code if it processes untrusted input.",
-      "risk": "If `eval()` is used with input that an attacker can control, they can inject and execute arbitrary Python code. This can lead to full system compromise, data exfiltration, or denial of service.",
-      "recommended_fix": "Avoid using `eval()` with untrusted or user-supplied input. If you need to evaluate literal Python expressions, use `ast.literal_eval()` instead, which safely evaluates expressions containing only Python literals (strings, numbers, tuples, lists, dicts, booleans, and None).",
-      "safe_for_ai_copy": "Fix B307: Replace `eval()` with `ast.literal_eval()` or an alternative safe parsing method in `vulnerable_app.py` at line 37 to prevent arbitrary code execution.",
+      "summary": "The application uses the `eval()` function, which dynamically executes Python code. If `eval()` processes untrusted or user-controlled input, it can lead to arbitrary code execution.",
+      "risk": "The `eval()` function is inherently dangerous as it can execute any valid Python expression. If an attacker can control the input string passed to `eval()`, they can inject and execute arbitrary Python code, leading to complete compromise of the application and potentially the underlying system (CWE-94, CWE-78).",
+      "recommended_fix": "Avoid using `eval()` with any input that originates from or can be influenced by external sources (e.g., user input, file content, network data). If you need to safely evaluate simple Python literals (strings, numbers, tuples, lists, dicts, booleans, None), use `ast.literal_eval()` instead. For more complex parsing needs, consider using a dedicated parser or a sandboxed execution environment.",
+      "safe_for_ai_copy": "Fix security finding B307 in vulnerable_app.py:37. Issue: `eval()` function used, posing arbitrary code execution risk if input is untrusted. Replace with `ast.literal_eval()` for safe evaluation of literals.",
       "references": [
         "https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b307-eval"
       ],
@@ -236,7 +237,7 @@
     },
     {
       "id": "b9d471253c",
-      "title": "Unrestricted URL Access with `urllib.urlopen`",
+      "title": "Potential Server-Side Request Forgery (SSRF) via `urllib.urlopen`",
       "severity": "MEDIUM",
       "category": "code_vulnerability",
       "tool": "bandit",
@@ -246,10 +247,10 @@
         "file": "vulnerable_app.py",
         "line": 42
       },
-      "summary": "The `urllib.urlopen()` function is used, which can allow access to local files (`file://` scheme) or other potentially sensitive resources if an attacker controls the URL input.",
-      "risk": "If an attacker can provide a malicious URL, they might exploit this to read arbitrary local files (e.g., `/etc/passwd`), initiate server-side request forgery (SSRF) attacks, or access internal network resources, potentially leading to information disclosure or system compromise.",
-      "recommended_fix": "Before opening a URL from an untrusted source, validate and sanitize the URL scheme to only permit expected protocols like `http://` or `https://`. Consider using a safer library or stricter input validation to prevent access to unintended schemes (e.g., `file://`).",
-      "safe_for_ai_copy": "Fix B310: Validate URL schemes for `urllib.urlopen` in `vulnerable_app.py` at line 42 to prevent access to unintended local files or internal resources (SSRF).",
+      "summary": "The application uses `urllib.urlopen` (or similar URL-opening functions) which can potentially access local files (via `file://` scheme) or internal network resources if the URL is constructed from untrusted input.",
+      "risk": "If an attacker can control the URL passed to `urllib.urlopen`, they can force the server to make requests to arbitrary locations. This could lead to Server-Side Request Forgery (SSRF) (CWE-918), allowing the attacker to scan internal networks, access sensitive internal services, or read local files via the `file://` protocol. This can expose sensitive information or aid in further attacks (CWE-22).",
+      "recommended_fix": "Strictly validate and sanitize any URL input before passing it to `urllib.urlopen`. Implement a whitelist of allowed URL schemes (e.g., `http://`, `https://`) and permitted domains. Avoid resolving redirects to untrusted locations. For `file://` access, ensure the path is restricted to non-sensitive directories and does not allow directory traversal.",
+      "safe_for_ai_copy": "Fix security finding B310 in vulnerable_app.py:42. Issue: `urllib.urlopen` used, risking SSRF or local file access if URLs are untrusted. Implement strict URL validation and whitelisting.",
       "references": [
         "https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b310-urllib-urlopen"
       ],
@@ -263,7 +264,7 @@
     },
     {
       "id": "e04dc63317",
-      "title": "Flask Debug Mode Enabled in Production",
+      "title": "Flask Application Running in Debug Mode (Arbitrary Code Execution)",
       "severity": "HIGH",
       "category": "code_vulnerability",
       "tool": "bandit",
@@ -273,10 +274,10 @@
         "file": "vulnerable_app.py",
         "line": 49
       },
-      "summary": "The Flask application is configured with `debug=True`, which exposes the Werkzeug debugger. This mode is intended for development and should never be used in production environments.",
-      "risk": "Enabling debug mode in a production Flask application provides an attacker with direct access to the Werkzeug debugger. This debugger can execute arbitrary Python code on the server, leading to complete system compromise, data exfiltration, and unauthorized access.",
-      "recommended_fix": "Ensure `debug=False` when deploying Flask applications to production. Debug mode should only be used during development, and proper error logging should be configured for production environments.",
-      "safe_for_ai_copy": "Fix B201: Disable Flask debug mode (`debug=False`) in `vulnerable_app.py` at line 49 for production environments to prevent arbitrary code execution via the Werkzeug debugger.",
+      "summary": "The Flask application is configured to run with `debug=True` in a production environment. This setting exposes the Werkzeug debugger, which includes an interactive console that can execute arbitrary Python code.",
+      "risk": "Running a Flask application with `debug=True` in production is a critical security vulnerability. The Werkzeug debugger, if enabled, provides an interactive console accessible via the web interface upon encountering an unhandled exception. An attacker can exploit this to execute arbitrary Python code on the server, leading to full system compromise, data exfiltration, and unauthorized access (CWE-94).",
+      "recommended_fix": "Ensure that `debug=False` is set when deploying Flask applications to production environments. Debug mode should only be used during development. Use proper logging mechanisms for error handling in production instead of the interactive debugger. If specific debug information is required, consider using separate, secured logging tools.",
+      "safe_for_ai_copy": "Fix security finding B201 in vulnerable_app.py:49. Issue: Flask app running with `debug=True` in production, enabling arbitrary code execution. Set `debug=False` for production deployments.",
       "references": [
         "https://bandit.readthedocs.io/en/1.9.4/plugins/b201_flask_debug_true.html"
       ],
@@ -290,7 +291,7 @@
     },
     {
       "id": "dbebe34226",
-      "title": "Binding to All Network Interfaces",
+      "title": "Application Binding to All Network Interfaces",
       "severity": "MEDIUM",
       "category": "code_vulnerability",
       "tool": "bandit",
@@ -300,10 +301,10 @@
         "file": "vulnerable_app.py",
         "line": 49
       },
-      "summary": "The application is configured to bind to all available network interfaces (e.g., `0.0.0.0`), making it accessible from any network segment.",
-      "risk": "Binding to all interfaces can expose services that are not intended to be publicly accessible. If there are any vulnerabilities in the service, they could be exploited from external networks, increasing the attack surface and potential for compromise.",
-      "recommended_fix": "Bind the application to specific, trusted network interfaces or `127.0.0.1` (localhost) if it's only intended for local access. Avoid binding to `0.0.0.0` unless explicitly required and secured by a firewall.",
-      "safe_for_ai_copy": "Fix B104: Restrict network interface binding in `vulnerable_app.py` at line 49 to specific, trusted IPs instead of `0.0.0.0` to reduce exposure.",
+      "summary": "The application is configured to bind to all available network interfaces (e.g., `0.0.0.0`). While sometimes necessary, this can expose services to external networks when they should only be accessible internally or locally.",
+      "risk": "Binding to all interfaces (`0.0.0.0`) makes the service accessible from any network interface on the host machine. If the application is not intended to be publicly exposed and lacks proper authentication/authorization, this can inadvertently expose sensitive services to the internet or a broader internal network, making them vulnerable to attack (CWE-605, CWE-200).",
+      "recommended_fix": "Restrict the network interface the application binds to, using the principle of least privilege. If the service is only for local use, bind to `127.0.0.1` (localhost). If it needs to be accessible within a private network, bind to a specific internal IP address. Only bind to `0.0.0.0` if the service is explicitly designed and secured for public access, and ensure appropriate firewall rules are in place.",
+      "safe_for_ai_copy": "Fix security finding B104 in vulnerable_app.py:49. Issue: Application binds to all network interfaces (`0.0.0.0`), risking unintended exposure. Restrict binding to specific, necessary interfaces.",
       "references": [
         "https://bandit.readthedocs.io/en/1.9.4/plugins/b104_hardcoded_bind_all_interfaces.html"
       ],
@@ -317,7 +318,7 @@
     },
     {
       "id": "819a04399b",
-      "title": "Potentially Unsafe Process Start with Shell",
+      "title": "Subprocess Execution with Shell (Potential for Command Injection)",
       "severity": "LOW",
       "category": "code_vulnerability",
       "tool": "bandit",
@@ -327,10 +328,10 @@
         "file": "vulnerable_app.py",
         "line": 53
       },
-      "summary": "A process is being started using a shell, which, while seemingly safe in this context, can introduce vulnerabilities if external input is ever incorporated or if the shell environment changes.",
-      "risk": "Although `shell=True` might appear safe when the command is static, future modifications or unforeseen circumstances could introduce user input. This opens a potential pathway for command injection, leading to arbitrary code execution.",
-      "recommended_fix": "Always prefer executing commands directly by passing a list of arguments to `subprocess.run` or `subprocess.Popen` without `shell=True`. This avoids the parsing ambiguities and potential injection vectors introduced by the shell.",
-      "safe_for_ai_copy": "Fix B605: Refactor process start in `vulnerable_app.py` at line 53 to avoid using a shell (e.g., `shell=True`) to prevent potential command injection vulnerabilities.",
+      "summary": "The application executes a process using a shell (e.g., `subprocess.run(..., shell=True)`). While the current usage might appear safe, using `shell=True` always introduces a risk of command injection if future changes introduce untrusted input.",
+      "risk": "Even if the current command executed via `shell=True` does not involve user input, the presence of `shell=True` creates a latent vulnerability. Any future modification that introduces external or user-controlled input into the command string without stringent sanitization can immediately lead to a command injection vulnerability (CWE-78). It makes the code harder to secure against evolving threats.",
+      "recommended_fix": "Refactor the process execution to avoid using `shell=True`. Pass the command and its arguments as a list of strings (e.g., `subprocess.run(['command', 'arg1', 'arg2'])`). This approach prevents the system shell from interpreting the command, thereby eliminating the risk of command injection. This is a best practice for secure process execution.",
+      "safe_for_ai_copy": "Fix security finding B605 in vulnerable_app.py:53. Issue: Process started with `shell=True`, creating potential for future command injection vulnerabilities. Refactor to execute processes without `shell=True`.",
       "references": [
         "https://bandit.readthedocs.io/en/1.9.4/plugins/b605_start_process_with_a_shell.html"
       ],
@@ -344,7 +345,7 @@
     },
     {
       "id": "651ad523d7",
-      "title": "Unsafe Process Execution with Partial Path",
+      "title": "Use of Partial Path for Process Execution",
       "severity": "LOW",
       "category": "code_vulnerability",
       "tool": "bandit",
@@ -354,10 +355,10 @@
         "file": "vulnerable_app.py",
         "line": 53
       },
-      "summary": "The application initiates a new process using an executable path that is not fully qualified, which can lead to unintended program execution.",
-      "risk": "Using partial executable paths can lead to a command injection vulnerability (CWE-78), where a malicious actor could manipulate the PATH environment variable to execute an arbitrary program instead of the intended one, potentially leading to privilege escalation or system compromise. This risk is elevated if the path or command is influenced by user input.",
-      "recommended_fix": "Always use a fully qualified (absolute) path for executables when starting new processes. Alternatively, ensure that the PATH environment variable is securely controlled and sanitized, especially when dealing with untrusted input. Consult the `subprocess` module documentation for best practices regarding secure process execution.",
-      "safe_for_ai_copy": "Vulnerability: Unsafe process execution. Severity: LOW. File: vulnerable_app.py:53. Recommendation: Use a fully qualified path for executables to prevent command injection (CWE-78).",
+      "summary": "The application executes a system command using a partial path, which may lead to command hijacking if the PATH environment variable is manipulated.",
+      "risk": "An attacker could potentially perform path hijacking by placing a malicious executable with the same name in a directory higher in the system's PATH, causing the application to run unauthorized code.",
+      "recommended_fix": "Replace the partial path with an absolute path to the intended executable (e.g., use '/usr/bin/cmd' instead of 'cmd').",
+      "safe_for_ai_copy": "Fix security finding B607 in vulnerable_app.py:53: Use an absolute path instead of a partial path to prevent command hijacking.",
       "references": [
         "https://bandit.readthedocs.io/en/1.9.4/plugins/b607_start_process_with_partial_path.html"
       ],
@@ -371,7 +372,7 @@
     },
     {
       "id": "5430fe38ac",
-      "title": "Exposed AWS Access Key in Source Code",
+      "title": "Hardcoded AWS Access Key Detected",
       "severity": "HIGH",
       "category": "exposed_secret",
       "tool": "detect-secrets",
@@ -381,10 +382,10 @@
         "file": "vulnerable_app.py",
         "line": 8
       },
-      "summary": "An AWS Access Key ID, which grants programmatic access to AWS resources, has been detected directly embedded in the source code.",
-      "risk": "If this AWS Access Key is valid and active, an attacker could use it to gain unauthorized access to your AWS account and its associated resources. This could lead to data breaches, unauthorized resource creation/deletion, service disruption, and significant financial costs. This is a severe credential exposure vulnerability (CWE-798).",
-      "recommended_fix": "Immediately revoke or rotate the exposed AWS Access Key. Remove the hardcoded key from the repository's history (e.g., using `git filter-repo` or `git BFG`). Configure your application to retrieve AWS credentials securely at runtime, preferably from an AWS IAM Role, environment variables, or a dedicated secret management service like AWS Secrets Manager or HashiCorp Vault.",
-      "safe_for_ai_copy": "Vulnerability: Exposed AWS Access Key. Severity: HIGH. File: vulnerable_app.py:8. Recommendation: Rotate and remove the hardcoded key, use a secret manager (CWE-798).",
+      "summary": "A plaintext AWS Access Key was identified in the source code.",
+      "risk": "Hardcoded credentials provide unauthorized access to your cloud infrastructure. If the repository is exposed, your cloud resources could be compromised immediately.",
+      "recommended_fix": "Immediately revoke this AWS key, generate a new one, and move the credential to a secure environment variable or a dedicated secrets management service (e.g., AWS Secrets Manager or HashiCorp Vault).",
+      "safe_for_ai_copy": "Fix security finding aws_access_key in vulnerable_app.py:8: Hardcoded AWS access key detected. Revoke and rotate immediately.",
       "references": [
         "https://cwe.mitre.org/data/definitions/798.html"
       ],
@@ -408,10 +409,10 @@
         "file": "vulnerable_app.py",
         "line": 9
       },
-      "summary": "A Base64 encoded string with high entropy has been identified, which is indicative of a potentially encoded secret or key being hardcoded.",
-      "risk": "High-entropy Base64 strings often represent cryptographic keys, API tokens, or other sensitive credentials. If this string decodes to a valid secret, an attacker could use it for unauthorized access to systems or data. This constitutes a severe credential exposure vulnerability (CWE-798).",
-      "recommended_fix": "Confirm if the detected string is indeed a secret. If so, immediately revoke or rotate the secret. Remove the hardcoded string from the repository's history. Implement a secure method for secret management, such as environment variables, a dedicated secret management service (e.g., AWS Secrets Manager, HashiCorp Vault), or secure CI/CD secrets.",
-      "safe_for_ai_copy": "Vulnerability: Exposed High Entropy Base64 String (potential secret). Severity: HIGH. File: vulnerable_app.py:9. Recommendation: Verify, then revoke/rotate and secure the secret (CWE-798).",
+      "summary": "A high-entropy string was found that resembles an encoded secret or API key.",
+      "risk": "High entropy strings often represent cryptographic keys or tokens. If this secret is valid, it grants unauthorized access to the associated service.",
+      "recommended_fix": "Examine the string, determine if it is a secret, and if so, revoke the token and store it using a secure secrets management solution instead of keeping it in plaintext.",
+      "safe_for_ai_copy": "Fix security finding base64_high_entropy_string in vulnerable_app.py:9: High entropy secret identified. Verify and rotate if necessary.",
       "references": [
         "https://cwe.mitre.org/data/definitions/798.html"
       ],
@@ -425,7 +426,7 @@
     },
     {
       "id": "f929a7fe7c",
-      "title": "Hardcoded 'Secret Keyword' Detected",
+      "title": "Exposed Secret Keyword",
       "severity": "HIGH",
       "category": "exposed_secret",
       "tool": "detect-secrets",
@@ -435,10 +436,10 @@
         "file": "vulnerable_app.py",
         "line": 9
       },
-      "summary": "A string containing a common 'secret keyword' (e.g., 'password', 'API_KEY') has been identified, suggesting a sensitive credential might be hardcoded.",
-      "risk": "Hardcoding strings containing secret keywords often indicates the presence of sensitive credentials like passwords, API keys, or tokens. If these are active and valid, an attacker could exploit them for unauthorized access, data exfiltration, or control over resources. This is a critical credential exposure vulnerability (CWE-798).",
-      "recommended_fix": "Verify if the identified keyword is indeed part of an active secret. If so, immediately revoke or rotate the secret. Remove the hardcoded string from the repository's history. Migrate to a secure secret management solution, such as environment variables, a dedicated secret management service (e.g., HashiCorp Vault, Azure Key Vault), or secure CI/CD secret injection.",
-      "safe_for_ai_copy": "Vulnerability: Hardcoded secret keyword (potential credential). Severity: HIGH. File: vulnerable_app.py:9. Recommendation: Verify, then revoke/rotate and secure the secret via a manager (CWE-798).",
+      "summary": "The code contains a variable or identifier explicitly marked as a secret.",
+      "risk": "Storing sensitive information directly in the codebase creates a risk of unauthorized access to third-party services and infrastructure.",
+      "recommended_fix": "Remove the hardcoded secret from the repository history and switch to using environment variables or a secrets manager for configuration.",
+      "safe_for_ai_copy": "Fix security finding secret_keyword in vulnerable_app.py:9: Secret detected. Remove from codebase and use an environment variable.",
       "references": [
         "https://cwe.mitre.org/data/definitions/798.html"
       ],
@@ -452,7 +453,7 @@
     },
     {
       "id": "f2bb67f08e",
-      "title": "Hardcoded 'Secret Keyword' Detected",
+      "title": "Exposed Secret Keyword",
       "severity": "HIGH",
       "category": "exposed_secret",
       "tool": "detect-secrets",
@@ -462,10 +463,10 @@
         "file": "vulnerable_app.py",
         "line": 10
       },
-      "summary": "Another instance of a string containing a common 'secret keyword' has been identified, indicating a potential hardcoded sensitive credential.",
-      "risk": "Similar to the previous finding, hardcoded strings with secret keywords represent a high risk of exposing sensitive credentials (e.g., API keys, database passwords). If exploited, an attacker could gain unauthorized access to critical systems or data, leading to severe security breaches. This is a critical credential exposure vulnerability (CWE-798).",
-      "recommended_fix": "Confirm if this detected keyword is part of an active secret. If confirmed, revoke or rotate the secret immediately. Erase the hardcoded string from the repository's history. Implement a robust secret management strategy, utilizing environment variables or a dedicated secret management service (e.g., Google Secret Manager, CyberArk) for all sensitive data.",
-      "safe_for_ai_copy": "Vulnerability: Hardcoded secret keyword (potential credential). Severity: HIGH. File: vulnerable_app.py:10. Recommendation: Verify, then revoke/rotate and secure the secret via a manager (CWE-798).",
+      "summary": "A sensitive configuration value appears to be hardcoded in the source file.",
+      "risk": "Hardcoded secrets are visible to anyone with read access to the repository, potentially leading to unauthorized system access.",
+      "recommended_fix": "Remove the secret, rotate the associated credential, and inject the secret at runtime via environment variables.",
+      "safe_for_ai_copy": "Fix security finding secret_keyword in vulnerable_app.py:10: Hardcoded secret identified. Replace with secure secret management.",
       "references": [
         "https://cwe.mitre.org/data/definitions/798.html"
       ],
@@ -476,6 +477,60 @@
         "aliases": []
       },
       "_index": 16
+    },
+    {
+      "id": "7eb268e9bb",
+      "title": "Mutable GitHub Action Version Detected",
+      "severity": "MEDIUM",
+      "category": "code_vulnerability",
+      "tool": "semgrep",
+      "rule_id": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+      "rule_name": "https://sg.run/2LgAL",
+      "location": {
+        "file": ".github/workflows/security-scan.yml",
+        "line": 17
+      },
+      "summary": "The GitHub Action at this line uses a mutable tag (e.g., 'v1') which can be modified by the maintainer, leading to potential supply-chain attacks.",
+      "risk": "Using mutable tags exposes the workflow to malicious code changes if the action repository is compromised or the tag is hijacked.",
+      "recommended_fix": "Pin the GitHub action to an immutable, full-length 40-character commit SHA to ensure the integrity of the code executed in the pipeline.",
+      "safe_for_ai_copy": "Fix security finding for GitHub Action in .github/workflows/security-scan.yml:17: Pin the action to a specific full-length commit SHA.",
+      "references": [
+        "https://docs.github.com/en/actions/security-guides/security-hardening-for-github-actions#using-third-party-actions"
+      ],
+      "metadata": {
+        "confidence": "MEDIUM",
+        "cwe": "CWE-1357: Reliance on Insufficiently Trustworthy Component",
+        "fix_versions": [],
+        "aliases": []
+      },
+      "_index": 17
+    },
+    {
+      "id": "028c1fe5d2",
+      "title": "Mutable GitHub Action Version Detected",
+      "severity": "MEDIUM",
+      "category": "code_vulnerability",
+      "tool": "semgrep",
+      "rule_id": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+      "rule_name": "https://sg.run/2LgAL",
+      "location": {
+        "file": ".github/workflows/security-scan.yml",
+        "line": 19
+      },
+      "summary": "The GitHub Action at this line uses a mutable reference that could be compromised.",
+      "risk": "If an attacker gains control over the tag, they can inject malicious code into your CI/CD pipeline, which could then steal secrets or modify build artifacts.",
+      "recommended_fix": "Update the 'uses' reference to use the specific immutable SHA-256 hash of the intended version.",
+      "safe_for_ai_copy": "Fix security finding for GitHub Action in .github/workflows/security-scan.yml:19: Replace mutable tag with a specific commit SHA.",
+      "references": [
+        "https://docs.github.com/en/actions/security-guides/security-hardening-for-github-actions#using-third-party-actions"
+      ],
+      "metadata": {
+        "confidence": "MEDIUM",
+        "cwe": "CWE-1357: Reliance on Insufficiently Trustworthy Component",
+        "fix_versions": [],
+        "aliases": []
+      },
+      "_index": 18
     }
   ]
 }

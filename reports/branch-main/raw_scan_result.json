@@ -1,15 +1,16 @@
 {
   "scanned_path": ".",
-  "total_findings": 17,
+  "total_findings": 19,
   "severity_counts": {
     "HIGH": 7,
-    "MEDIUM": 5,
+    "MEDIUM": 7,
     "LOW": 5,
     "UNRATED": 0
   },
   "tool_timings_seconds": {
-    "bandit": 0.19,
-    "detect-secrets": 0.96
+    "bandit": 0.17,
+    "detect-secrets": 0.45,
+    "semgrep": 2.98
   },
   "files_scanned": 4,
   "files_skipped_from_cache": 0,
@@ -268,6 +269,36 @@
       "cwe": 798,
       "more_info_url": "https://cwe.mitre.org/data/definitions/798.html",
       "finding_id": "f2bb67f08e"
+    },
+    {
+      "source_tool": "semgrep",
+      "category": "code_vulnerability",
+      "rule_id": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+      "rule_name": "https://sg.run/2LgAL",
+      "file": ".github/workflows/security-scan.yml",
+      "line": 17,
+      "severity": "MEDIUM",
+      "confidence": "MEDIUM",
+      "raw_description": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks — as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.",
+      "code_snippet": "requires login",
+      "cwe": "CWE-1357: Reliance on Insufficiently Trustworthy Component",
+      "more_info_url": "https://docs.github.com/en/actions/security-guides/security-hardening-for-github-actions#using-third-party-actions",
+      "finding_id": "7eb268e9bb"
+    },
+    {
+      "source_tool": "semgrep",
+      "category": "code_vulnerability",
+      "rule_id": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+      "rule_name": "https://sg.run/2LgAL",
+      "file": ".github/workflows/security-scan.yml",
+      "line": 19,
+      "severity": "MEDIUM",
+      "confidence": "MEDIUM",
+      "raw_description": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks — as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.",
+      "code_snippet": "requires login",
+      "cwe": "CWE-1357: Reliance on Insufficiently Trustworthy Component",
+      "more_info_url": "https://docs.github.com/en/actions/security-guides/security-hardening-for-github-actions#using-third-party-actions",
+      "finding_id": "028c1fe5d2"
     }
   ]
 }
